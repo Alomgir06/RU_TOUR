@@ -1,0 +1,9 @@
+{
+  "name": "ru-campus",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "../dist", "binding": "ASSETS", "run_worker_first": ["/live/*"] },
+  "vars": { "SITES": "https://rutour.vercel.app" },
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
+}

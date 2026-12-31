@@ -1,0 +1,4 @@
+// node scripts/stats.mjs : draw cost per quality tier, seen from the road (needs dist/)
+import { open } from './serve.mjs';
+for (const q of [0, 1, 2, 3]) { const { p, close } = await open('?q=' + q, true); await p.evaluate(() => { document.querySelector('#go').click(); __tour.shot([-215,1.66,.9],[-150,5.2,-.4]); }); await p.waitForTimeout(2500);
+  console.log(q, JSON.stringify(await p.evaluate(() => { const o = {}, i = __tour.info(); __tour.scene.traverse(m => { if (!m.isMesh || !m.visible) return; const t = (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count)/3*(m.isInstancedMesh ? m.count : 1); if (t > 9000) o[(m.name || m.material.type + '/' + m.geometry.index.count/3) + 'x' + (m.count || 1)] = Math.round(t); }); return [i.calls, i.triangles, Object.entries(o).sort((a, b) => b[1]-a[1]).slice(0, 14)]; }))); await close(); }

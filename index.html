@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>রাজশাহী বিশ্ববিদ্যালয় ক্যাম্পাস: থ্রিডি ভার্চুয়াল ট্যুর</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="রাজশাহী বিশ্ববিদ্যালয়ের পুরো ক্যাম্পাস হেঁটে দেখার অনানুষ্ঠানিক ত্রিমাত্রিক মডেল। Unofficial walkable 3D model of the whole University of Rajshahi campus.">
+<meta name="theme-color" content="#0f2a20">
+<meta property="og:title" content="মতিহারের সবুজ চত্বরে স্বাগতম: রাজশাহী বিশ্ববিদ্যালয় থ্রিডি ট্যুর">
+<meta property="og:description" content="পুরো রাবি ক্যাম্পাস হেঁটে ঘুরে দেখুন। অনানুষ্ঠানিক ত্রিমাত্রিক মডেল।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rutour.vercel.app/">
+<meta property="og:image" content="https://rutour.vercel.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+</head>
+<body class="intro">
+<canvas id="view" tabindex="0"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<picture id="poster" aria-hidden="true"><source media="(orientation: portrait)" srcset="./start-tall.webp"><img src="./start-wide.webp" alt="" fetchpriority="high"></picture>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="fig-m" viewBox="0 0 60 74"><path d="M10 74V58q0-13 14-15h12q14 2 14 15v16z" fill="#2e7d6b"/><path d="M16 74V49l5-4v29zM44 74V49l-5-4v29z" fill="#b5552f"/><path d="M25 36h10v9q-5 5-10 0z" fill="#8f5d3d"/><ellipse cx="30" cy="25" rx="12" ry="14" fill="#a36c48"/><path d="M17 24q-1-16 13-16t13 16q-3-8-8-9-9 1-14 0-3 3-4 9z" fill="#17120f"/></symbol>
+  <symbol id="fig-f" viewBox="0 0 60 74"><path d="M15 22q0-15 15-15t15 15v24q-15 8-30 0z" fill="#17120f"/><path d="M11 74V58q0-13 14-15h10q14 2 14 15v16z" fill="#c2456b"/><path d="M19 74V46l5-3 6 8 6-8 5 3v28h-5V53l-6 6-6-6v21z" fill="#f0e9dc"/><path d="M26 35h8v9q-4 4-8 0z" fill="#9c6b48"/><ellipse cx="30" cy="25" rx="11" ry="13" fill="#b27c56"/><path d="M18 26q0-16 12-16t12 16q-3-9-12-13-9 4-12 13z" fill="#17120f"/></symbol>
+  <symbol id="fig-t" viewBox="0 0 60 74"><path d="M9 74V58q0-13 15-15h12q15 2 15 15v16z" fill="#e6dfcc"/><path d="M28.5 45h3v18h-3z" fill="#c9bfa4"/><path d="M25 36h10v9q-5 4-10 0z" fill="#774a31"/><ellipse cx="30" cy="25" rx="12" ry="14" fill="#8d5a3c"/><path d="M17 24q-1-15 13-15t13 15q-2-6-5-8-8-2-16 0-3 2-5 8z" fill="#6e6a66"/><g fill="none" stroke="#1a1a1c" stroke-width="1.6"><circle cx="24.6" cy="25" r="4.2"/><circle cx="35.4" cy="25" r="4.2"/><path d="M28.8 25h2.4M20.4 24.4 18 23.6M39.6 24.4l2.4-.8"/></g></symbol>
+</defs></svg>
+<section id="start">
+  <div class="card">
+    <h1><span data-t="title1">মতিহারের সবুজ চত্বরে স্বাগতম</span> <small data-t="title2">রাজশাহী বিশ্ববিদ্যালয়</small></h1>
+    <p data-t="intro">প্যারিস রোড, একাডেমিক ভবন, হল, শহীদ মিনার, মাঠ আর চায়ের দোকান: ঘুরে দেখুন পুরো ক্যাম্পাস।</p>
+    <div class="who"><label><span data-t="yourName">আপনার নাম (ঐচ্ছিক)</span><input id="wName" maxlength="40" autocomplete="name"></label><label><span data-t="yourSession">সেশন (ঐচ্ছিক)</span><input id="wSession" maxlength="20" autocomplete="off" placeholder="২০১৫-১৬"></label>
+      <div class="figs"><span id="figT" data-t="who">কে হয়ে ঘুরবেন?</span><div role="radiogroup" aria-labelledby="figT"><button role="radio" data-fig="m"><svg viewBox="0 0 60 74" aria-hidden="true"><use href="#fig-m"/></svg><span data-t="figM">ছাত্র</span></button><button role="radio" data-fig="f"><svg viewBox="0 0 60 74" aria-hidden="true"><use href="#fig-f"/></svg><span data-t="figF">ছাত্রী</span></button><button role="radio" data-fig="t"><svg viewBox="0 0 60 74" aria-hidden="true"><use href="#fig-t"/></svg><span data-t="figT">শিক্ষক</span></button></div></div></div>
+    <div class="row"><button id="go" class="primary">হাঁটা শুরু করুন</button><button class="lang ghost">English</button><button class="snd ghost" data-snd="music"></button><button class="snd ghost" data-snd="fx"></button><span class="live" hidden></span></div>
+    <p class="fine" data-t="unofficial"></p>
+  </div>
+</section>
+<script>document.getElementById('go').onclick=function(){window.__go=1;this.classList.add('wait')}</script>
+<div id="hud">
+  <div id="map"><canvas id="mini"></canvas><div class="cap"><b id="where"></b><span id="metres"></span></div><div id="live" class="live" hidden></div><div id="cats" hidden></div></div>
+  <button id="menu" aria-expanded="false" aria-controls="panel" data-t="menu"></button>
+  <nav id="panel">
+    <fieldset id="modes"><legend data-t="mode"></legend>
+      <button data-mode="first"></button><button data-mode="third"></button><button data-mode="drone"></button><button data-mode="tour"></button></fieldset>
+    <fieldset id="times"><legend data-t="time"></legend>
+      <button data-time="morning"></button><button data-time="afternoon"></button><button data-time="sunset"></button><button data-time="night"></button></fieldset>
+    <fieldset id="more"><legend data-t="more"></legend>
+      <button id="fog" aria-pressed="false" data-t="fog"></button><button id="names" aria-pressed="true" data-t="names"></button><button id="placesBtn" aria-expanded="false" data-t="places"></button><button class="snd" data-snd="music"></button><button class="snd" data-snd="fx"></button><a id="report" target="_blank" rel="noopener" data-t="report"></a><button id="aboutBtn" data-t="about"></button><button class="lang"></button></fieldset>
+  </nav>
+  <div id="places" hidden><h2 data-t="places"></h2><input id="find" type="search" autocomplete="off"><div class="list"></div></div>
+  <div id="tour" hidden><p id="say" aria-live="polite"></p><div class="row"><button id="pause"></button><button id="stop" data-t="stop"></button><button id="tourHide" data-t="hide"></button><i><b></b></i></div></div>
+  <button id="tourShow" data-t="show"></button>
+  <button id="door" hidden></button>
+  <button id="act" data-t="showCard" hidden></button>
+  <p id="toast" role="status" hidden></p>
+  <p id="hint"></p>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="arrows"><button class="arr" data-s="ahead"></button><button class="arr" data-s="left"></button><button class="arr" data-s="right"></button></div>
+  <div id="dock"><button class="arr" data-s="back"></button><button id="stroll"></button><div id="route" hidden><b id="routeTo"></b><button id="fast" aria-pressed="false" data-t="fast"></button><button id="halt" data-t="halt"></button></div></div>
+  <div id="tea" hidden><p id="teaSay" aria-live="polite"></p><div class="row" id="teaBtns"></div></div>
+  <div id="bubble" hidden></div>
+  <div id="updown"><button id="up" data-t="up"></button><button id="down" data-t="down"></button></div>
+</div>
+<dialog id="about"><div id="aboutBody"></div><button class="primary" id="closeAbout" data-t="close"></button></dialog>
+<dialog id="bigmap"><h2 data-t="bigmap"></h2><p data-t="tapmap"></p><canvas id="big"></canvas><button class="primary" id="closeMap" data-t="close"></button></dialog>
+<dialog id="card"><div id="cardBody"></div><div class="row"><button class="primary" id="showIt" data-t="showIt"></button><button class="ghost" id="keepIt" data-t="keepIt"></button></div></dialog>
+<div id="fade"></div>
+<a id="credit" href="https://alomgir-h.netlify.app/" target="_blank" rel="noopener">© Alomgir Hossain</a>
+<noscript>This 3D tour needs JavaScript.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
