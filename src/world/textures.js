@@ -13,6 +13,13 @@ export function dapple() {
   let s = 0; const map = h.map(v => (s += v) / (S*S) * 255); for (let i = 0; i < d.length; i += 4) d[i] = d[i+1] = d[i+2] = map[d[i]]; g.putImageData(im, 0, 0);
   return tex(c, false);
 }
+/** Grit and small stones, laid over the ground close to the visitor so that it stays sharp right down to the feet. */
+export function grain() {
+  const S = 256, [c, g] = canvas(S), r = rng(9); g.fillStyle = '#808080'; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 9000; i++) { const v = 60 + r()*140|0; g.fillStyle = `rgba(${v},${v},${v},.5)`; g.fillRect(r()*S, r()*S, 1 + r()*1.5, 1 + r()*1.5); }
+  for (let i = 0; i < 520; i++) { const x = r()*S, y = r()*S, a = 1 + r()*r()*4.5, v = 110 + r()*125|0; wrapDraw(S, S, x, y, a*2, (px, py) => { g.fillStyle = 'rgba(30,30,30,.45)'; g.beginPath(); g.ellipse(px + a*.35, py + a*.4, a, a*.75, i, 0, 7); g.fill(); g.fillStyle = `rgba(${v},${v},${v},.8)`; g.beginPath(); g.ellipse(px, py, a, a*.72, i, 0, 7); g.fill(); }); }
+  return tex(c, false);
+}
 export function grass() {
   const S = 1024, [c, g] = canvas(S), r = rng(11); g.fillStyle = '#5b6636'; g.fillRect(0, 0, S, S);
   for (let i = 0; i < 500; i++) { const x = r()*S, y = r()*S, a = 20 + r()*70, col = ['88,98,50','70,82,40','116,110,64','108,92,62'][i%4]; wrapDraw(S, S, x, y, a, (px, py) => { const q = g.createRadialGradient(px, py, 0, px, py, a); q.addColorStop(0, `rgba(${col},.35)`); q.addColorStop(1, `rgba(${col},0)`); g.fillStyle = q; g.fillRect(px-a, py-a, a*2, a*2); }); }
@@ -39,7 +46,7 @@ export function plain() { // smaller campus roads
   for (let i = 0; i < 40000; i++) { const v = 80 + r()*90; g.fillStyle = `rgba(${v},${v-4},${v-12},.4)`; g.fillRect(r()*S, r()*S, 1.6, 1.6); } return tex(c);
 }
 export function pavers() {
-  const S = 512, [c, g] = canvas(S), r = rng(41); g.fillStyle = '#6f655a'; g.fillRect(0, 0, S, S);
+  const S = 512, [c, g] = canvas(S*2), r = rng(41); g.scale(2, 2); g.fillStyle = '#6f655a'; g.fillRect(0, 0, S, S);
   const w = 64, h = 32; for (let y = 0; y < S/h; y++) for (let x = -1; x < S/w; x++) { const k = r(), ox = (y%2)*32; const col = `hsl(${15+k*14},${22+r()*16}%,${41+r()*13}%)`; g.fillStyle = col; for (const o of [0, S]) g.fillRect(x*w+ox+1.5+o, y*h+1.5, w-3, h-3); }
   for (let i = 0; i < 22000; i++) { g.fillStyle = r() > .5 ? 'rgba(30,25,20,.16)' : 'rgba(220,205,180,.13)'; g.fillRect(r()*S, r()*S, 2, 2); } return tex(c);
 }
@@ -88,7 +95,7 @@ export function dust() {
 }
 /** Footpath: red tiles, grey tactile band down the middle (as photographed), 1.45 m across u, 2.4 m along v. */
 export function footpath(band) {
-  const S = 512, [c, g] = canvas(S), r = rng(97), n = 8; g.fillStyle = '#8b7468'; g.fillRect(0, 0, S, S); for (let y = 0; y < n*1.6|0; y++) for (let x = 0; x < n; x++) { const q = S/n, h = S/(n*1.6|0), mid = band && (x === 3 || x === 4); g.fillStyle = mid ? `hsl(200,4%,${45+r()*7}%)` : `hsl(${9+r()*9},${22+r()*9}%,${46+r()*8}%)`; g.fillRect(x*q+1.5, y*h+1.5, q-3, h-3); g.strokeStyle = 'rgba(70,40,34,.28)'; g.lineWidth = 1.2; for (let k = 1; k < 5; k++) { g.beginPath(); g.moveTo(x*q+4, y*h + h*k/5); g.lineTo(x*q+q-4, y*h + h*k/5); g.stroke(); } }
+  const S = 512, [c, g] = canvas(S*2), r = rng(97), n = 8; g.scale(2, 2); g.fillStyle = '#8b7468'; g.fillRect(0, 0, S, S); for (let y = 0; y < n*1.6|0; y++) for (let x = 0; x < n; x++) { const q = S/n, h = S/(n*1.6|0), mid = band && (x === 3 || x === 4); g.fillStyle = mid ? `hsl(200,4%,${45+r()*7}%)` : `hsl(${9+r()*9},${22+r()*9}%,${46+r()*8}%)`; g.fillRect(x*q+1.5, y*h+1.5, q-3, h-3); g.strokeStyle = 'rgba(70,40,34,.28)'; g.lineWidth = 1.2; for (let k = 1; k < 5; k++) { g.beginPath(); g.moveTo(x*q+4, y*h + h*k/5); g.lineTo(x*q+q-4, y*h + h*k/5); g.stroke(); } }
   for (let i = 0; i < 16000; i++) { g.fillStyle = r() > .5 ? 'rgba(60,46,36,.17)' : 'rgba(225,208,184,.15)'; g.fillRect(r()*S, r()*S, 2.4, 2.4); } return tex(c);
 }
 /** Pinnate palm frond: rachis along u, leaflets to both sides (left half of the canvas, lower half). */

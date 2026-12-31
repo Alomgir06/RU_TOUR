@@ -11,7 +11,7 @@ THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars
 	return clamp( color, 0., 1. );`);
 export const U = {
   uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color() }, uSite: { value: null }, uRect: { value: new THREE.Vector4(0, 0, 1, 1) },
-  uDapple: { value: null }, uTime: { value: 0 }, uLamp: { value: 0 }, uLampCol: { value: new THREE.Color(1.25, 1.2, 1.1) }, uDappleAmt: { value: 1 }, uTint: { value: null }, uBeam: { value: new THREE.Vector4(0, 0, 1, 0) }, uBeamI: { value: 0 },
+  uDapple: { value: null }, uTime: { value: 0 }, uLamp: { value: 0 }, uLampCol: { value: new THREE.Color(1.25, 1.2, 1.1) }, uDappleAmt: { value: 1 }, uTint: { value: null }, uGrain: { value: null }, uBeam: { value: new THREE.Vector4(0, 0, 1, 0) }, uBeamI: { value: 0 },
 };
 const COMMON = /* glsl */`
 varying vec3 vWP;
@@ -34,6 +34,7 @@ float sunThrough(vec3 p){
 `;
 /** opts: leaf (translucent foliage), grime (weather streaks), sway (0..1 wind strength from uv/extra), ground (macro variation) */
 export function campus(mat, opts = {}) {
+  if (!opts.det && (opts.grime || opts.bark) && !mat.transparent) opts = { ...opts, det: 4 }; // walls and trunks
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vWP; uniform float uTime;${opts.window ? 'attribute float extra; varying float vEx;' : ''}`)
@@ -60,6 +61,17 @@ export function campus(mat, opts = {}) {
         vec2 tu=vec2((vWP.x+1050.)/3360.,1.-(vWP.z+1300.)/1860.); vec3 tn=texture2D(uTint,clamp(tu,.003,.997)).rgb/vec3(.103,.124,.093); // open-ground colour from Sentinel-2, relative to its mean
         diffuseColor.rgb*=mix(vec3(1.),clamp(pow(tn,vec3(.95)),.45,1.9),.75); diffuseColor.rgb*=vec3(.84,1.,1.)*(.78+.42*a); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.08,1.05,.84),b*.55);
         float soil=smoothstep(.52,.86,b*.55+c*.5+vnoise(vWP.xz*1.7)*.22-.06); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.155,.112,.07)*(.75+.5*vnoise(vWP.xz*6.)),soil*${opts.ground.toFixed(2)}); }`);
+    if (opts.det) f = f.replace('varying vec3 vWP;', 'varying vec3 vWP; uniform sampler2D uGrain; float detH=0., detN=0.;').replace('#include <map_fragment>', `#include <map_fragment>
+      { float dd=distance(vWP,cameraPosition); detN=1.-smoothstep(4.,16.,dd);
+        vec2 gp=${opts.det === 4 ? 'vec2(vWP.x+vWP.z*.83,vWP.y)' : 'vWP.xz'}; if(detN>0.){ float g1=texture2D(uGrain,gp*1.35).r-.5, g2=texture2D(uGrain,gp.yx*.47+.3).r-.5; float gs=(g1+g2*.7)*detN;
+        ${opts.det === 2 ? `vec3 q=texture2D(map,vMapUv.yx*3.1+.17).rgb, m=texture2D(map,vMapUv.yx*3.1+.17,7.).rgb; diffuseColor.rgb*=mix(vec3(1.),clamp(q/max(m,vec3(.01)),.35,2.2),.75*detN); diffuseColor.rgb*=1.+gs*.5; detH=gs*.5+dot(q,vec3(2.4))*detN;`
+        : `diffuseColor.rgb*=1.+gs*${opts.det === 3 ? '.6' : opts.det === 4 ? '.16' : '1.05'}; detH=gs${opts.det === 4 ? '*.35' : ''}${opts.det === 3 ? '*.45+dot(sampledDiffuseColor.rgb,vec3(1.5))*detN' : ''};`} } }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      if(detN>0.){ vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), R1=cross(sy,normal), R2=cross(normal,sx); float dt=dot(sx,R1); vec3 gr=sign(dt)*(dFdx(detH)*R1+dFdy(detH)*R2)*.012; normal=normalize(abs(dt)*normal-gr); }`);
+    if (opts.blob) f = f.replace('#include <color_fragment>', `#include <color_fragment>
+      { vec3 w=vWP; float dd=distance(w,cameraPosition), e=1.-smoothstep(120.,320.,dd);
+        float a=(vnoise(w.xy*.95)+vnoise(w.zy*.95+5.)+vnoise(w.xz*.95+9.))/3., b=(vnoise(w.xy*3.1+2.)+vnoise(w.zy*3.1)+vnoise(w.xz*3.1+7.))/3.;
+        diffuseColor.rgb*=mix(vec3(.27,.36,.30),vec3(1.2,1.2,1.0),smoothstep(.30,.68,mix(a,a*.5+b*.5,e))); }`); // leaf clumps and the gaps between them
     if (opts.grime) f = f.replace('#include <color_fragment>', `#include <color_fragment>
       { float s=vnoise(vec2((vWP.x+vWP.z)*.9,vWP.y*.16)), g=vnoise(vec2(vWP.x*.35+vWP.z*.31,vWP.y*.5)); 
         diffuseColor.rgb*=mix(1.,.70+.42*s,${opts.grime.toFixed(2)})*mix(.93,1.05,g); diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.70,.70,.60),diffuseColor.rgb,smoothstep(-.1,.75+.5*g,vWP.y)); }`);

@@ -1,6 +1,6 @@
 // node scripts/test-ui.mjs desk|phone [shots-dir] [move|menus|about|tour|inside|walk|sit|extras|play|side] [rooms,comma,separated] : real input in headless Chromium against dist/ served from a sub-folder
 import { open } from './serve.mjs';
-const phone = process.argv[2] === 'phone', part = process.argv[4], { p, c, log, bytes, close } = await open('?q=0', phone, 1, [1260, 640]); let bad = 0; const ext = []; p.on('request', r => { if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url())) ext.push(r.url()); });
+const phone = process.argv[2] === 'phone', part = process.argv[4], { p, c, log, bytes, close } = await open('?q=0&pr=.45', phone, 1, [1260, 640]); let bad = 0; const ext = []; p.on('request', r => { if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url())) ext.push(r.url()); });
 const ok = (n, v, x = '') => { if (!v) bad++; console.log(`${v ? 'ok  ' : 'FAIL'} ${phone ? 'phone' : 'desk '} ${n} ${x}`); }, S = () => p.evaluate(() => { const t = __tour; return { x: t.pl.x, z: t.pl.z, yaw: t.pl.yaw, pitch: t.pl.pitch, dy: t.dr.y, dx: t.dr.x, mode: t.st.mode, time: t.st.time, s: t.L.project(t.pl.x, t.pl.z).s, d: t.L.project(t.pl.x, t.pl.z).d }; });
 const until = async (f, a) => { try { await p.waitForFunction(f, a, { timeout: 25000 }); return true; } catch { return false; } }, vis = q => p.evaluate(q => { const e = document.querySelector(q), r = e.getBoundingClientRect(); return !!r.width && getComputedStyle(e).visibility !== 'hidden'; }, q);
 ok('initial download below 15 MB', bytes.n < 15e6, (bytes.n/1e6).toFixed(2) + ' MB uncompressed');

@@ -139,4 +139,4 @@ Looked at only, none copied into the project: about 170 Wikimedia Commons photos
 - `npm test`: real keyboard, mouse and touch input in headless Chromium, desktop and phone size.
 - `scripts/every-place.mjs`: a picture from every entry of the place list, looked through by eye.
 - `npm run shots`: refreshes `screenshots/`.
-- Not measured: frame rate on a real phone. The test machine has no graphics card. The page starts at a medium picture, makes it coarser within a second or two when it falls below 40 fps, and finer again when there is room.
+- Not measured: frame rate on a real phone. The test machine has no graphics card. The page starts with the full picture; below 27 fps it leaves out shadows and far detail step by step, but keeps the resolution. The menu has a button for a sharp, light or automatic picture.

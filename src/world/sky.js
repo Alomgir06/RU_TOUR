@@ -33,7 +33,7 @@ export class Sky {
     k.dir.lerp(to.dir, f).normalize(); for (const c of ['sun','zen','hor','hs','hg','fog']) k[c].lerp(to[c], f); for (const c of ['sunI','hemiI','fogD','lamp','exp','night']) k[c] = lerp(k[c], to[c], f); this.fogOn = lerp(this.fogOn, this.fogT, f);
     const F = this.fogOn, day = 1 - k.night, fogC = k.fog.clone().lerp(new THREE.Color(.74, .77, .78).multiplyScalar(day*.95 + .05), F*.55*day);
     U.uSun.value.copy(k.dir); this.sun.color.copy(k.sun); this.sun.intensity = k.sunI*(1 - F*.62); U.uSunCol.value.copy(k.sun).multiplyScalar(this.sun.intensity);
-    this.hemi.color.copy(k.hs); this.hemi.groundColor.copy(k.hg); this.hemi.intensity = k.hemiI*(1 + F*.25*day); this.scene.fog.color.copy(fogC); this.scene.fog.density = (k.fogD*.78 + F*.0125)/(1 + Math.max(0, p.y - 12)/(F > .5 ? 400 : 85)); U.uLamp.value = k.lamp; U.uDappleAmt.value = 1 - F*.45;
+    this.hemi.color.copy(k.hs); this.hemi.groundColor.copy(k.hg); this.hemi.intensity = k.hemiI*(1 + F*.25*day); this.scene.fog.color.copy(fogC); this.scene.fog.density = (k.fogD*.78 + F*.0125)/(1 + Math.max(0, p.y - 12)/(F > .5 ? 400 : 42)); U.uLamp.value = k.lamp; U.uDappleAmt.value = 1 - F*.45;
     this.u.zen.value.copy(k.zen); this.u.hor.value.copy(k.hor); this.u.sc.value.copy(k.sun); this.u.night.value = k.night; this.u.fog.value.copy(fogC); this.u.fk.value = F; this.r.toneMappingExposure = k.exp;
     const g = 4, x = Math.round(p.x/g)*g, z = Math.round(p.z/g)*g; this.sun.target.position.set(x, 0, z); this.sun.position.set(x, 0, z).addScaledVector(k.dir, 160); this.dome.position.copy(p);
   }

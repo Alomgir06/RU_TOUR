@@ -141,13 +141,13 @@ export class Forest {
   update(cam, force) {
     const p = cam.position, e = cam.matrixWorld.elements, dx0 = -e[8], dy0 = -e[9], dz0 = -e[10];
     const key = [p.x, p.y, p.z].map(v => v.toFixed(1)).join() + dx0.toFixed(2) + dy0.toFixed(2) + dz0.toFixed(2); if (!force && key === this.key) return; this.key = key;
-    const fr = FR.setFromProjectionMatrix(MX.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)), hy = Math.max(0, p.y - 22), M = this.max, d0 = this.dist[0], d1 = this.dist[1];
+    const fr = FR.setFromProjectionMatrix(MX.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)), hy = Math.max(0, p.y - 22), air = p.y > 30, M = this.max*(air ? 1.25 : 1), d0 = this.dist[0], d1 = this.dist[1];
     for (const s of this.sets) s.n[0] = s.n[1] = s.n[2] = 0; for (const s of this.blobs) s.n = 0;
     const near = []; for (const c of this.chunks) { const D = Math.hypot(c.x - p.x, c.z - p.z); if (D > this.far) continue; SP.center.set(c.x, 12, c.z); SP.radius = CHUNK*.75 + 12; if (D > 90 && !fr.intersectsSphere(SP)) continue; c.D = D; near.push(c); }
     near.sort((a, b) => a.D - b.D);
     for (const c of near) { const allFar = Math.hypot(c.D - CHUNK*.75, hy) > M && c.D > CHUNK*.75;
       for (const t of c.l) { let l = 3; const S = t.set;
-        if (!allFar) { const D = Math.hypot(t.x - p.x, t.z - p.z, hy), sh = t.kind === 'shirish' || t.kind === 'rain', big = t.kind === 'rain' ? .8 : sh ? t.s : t.kind === 'tall' ? .72 : .6; if (D > 34) { SP.center.set(t.x, sh ? 16*t.s : 6, t.z); SP.radius = sh ? 20*t.s : 9; if (!fr.intersectsSphere(SP)) continue; } l = D < d0*big ? 0 : D < d1*big ? 1 : D < M*(sh ? 1 : .55) ? 2 : 3; }
+        if (!allFar) { const D = Math.hypot(t.x - p.x, t.z - p.z, hy), sh = t.kind === 'shirish' || t.kind === 'rain', big = t.kind === 'rain' ? .8 : sh ? t.s : t.kind === 'tall' ? .72 : .6; if (D > 34) { SP.center.set(t.x, sh ? 16*t.s : 6, t.z); SP.radius = sh ? 20*t.s : 9; if (!fr.intersectsSphere(SP)) continue; } l = D < d0*big ? 0 : D < d1*big ? 1 : D < M*(sh ? 1 : air ? .85 : .55) ? 2 : 3; }
         while (l < 3 && S.n[l] >= S.lod[l][0].instanceMatrix.count) l++;
         if (l === 3) { const B = t.bs, i = B.n++; B.blob.instanceMatrix.array.set(t.m, i*16); t.c.toArray(B.blob.instanceColor.array, i*3); continue; }
         const i = S.n[l]++, [a, b] = S.lod[l]; a.instanceMatrix.array.set(t.m, i*16); b.instanceMatrix.array.set(t.m, i*16); t.c.toArray(b.instanceColor.array, i*3); } }

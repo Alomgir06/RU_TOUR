@@ -15,7 +15,7 @@ export function places(P) {
   { const q = P.tea?.find(q => /এনামুল/.test(q.bn)); if (q) for (const D of [6.5, 5.5, 4.5, 3.5, 2.5]) if (P.free(q.x - q.fx*D, q.z - q.fz*D, .6)) { TS.enamul = [q.x - q.fx*D, q.z - q.fz*D]; break; } } if (P.culvert) { pts.culvert = [...P.culvert, 4, 4]; TS.culvert = [P.culvert[0] + 15, P.culvert[1] + .4]; } if (P.tut) { pts.tut = [...P.tut, 12, 5]; TS.tut = [235, -486]; } pts['1117638178'] = [1581.5, -657.5, 6, 16]; if (P.artyard) pts.artyard = [P.artyard[0], P.artyard[1], 3, 5]; if (P.xing) pts.xing = [P.xing.x, P.xing.z, 3, 5]; if (P.artgate) { pts.fine = [289, -954, 12, 9]; TS.fine = P.artgate.slice(2); TS.artyard = P.artyard.slice(2); } TS['1117638178'] = [1534.5, -658.5]; TS.xing = [248.5, -846];
   if (P.hw) { const N = P.hw.N, s = N.project(700, 95).s, q = N.at(s + 45, 0); pts.hway = [q.x, q.z, 4, 9]; } if (P.bridge) pts.bridge = [P.bridge.k.x, P.bridge.k.z, 5, 10];
   const side = (x, z, back) => { const N = P.hw.N, s = N.project(x, z).s; for (let i = 0; i < 40; i++) { const q = N.at(s - back - i, -5.2); if (P.free(q.x, q.z, .5) || i > 38) return [q.x, q.z]; } };
-  const TR = (x, z, R) => P.trees.filter(t => Math.abs(t.x-x) < R && Math.abs(t.z-z) < R);
+  const TR = (x, z, R) => { const o = []; for (const t of P.trees) if (t.x > x - R && t.x < x + R && t.z > z - R && t.z < z + R) o.push(t); return o; };
   GROUPS.forEach((G, gi) => { for (const [id, bn, en, note] of G.list) {
     if (fixed[id]) { const { stand: s, look: k } = fixed[id]; out.push({ key: id, g: gi, x: s.x, z: s.z, stand: [s.x, s.z], look: [k.x, k.z] }); continue; }
     let x, z, r = 0, y = 7, stand, p = null; const o = all.get(id), n = P.gates.find(q => q.id === id);

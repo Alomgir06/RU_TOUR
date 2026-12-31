@@ -10,8 +10,10 @@ export function segDist(px, py, ax, ay, bx, by) {
   return { d: Math.hypot(px - x, py - y), x, y, t };
 }
 export function inPoly(x, y, p) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; }
-export function polyDist(x, y, p) { if (inPoly(x, y, p)) return 0; let m = 1e9; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; m = Math.min(m, segDist(x, y, p[i][0], p[i][1], q[0], q[1]).d); } return m; }
-export function lineDist(x, y, l) { let m = 1e9; for (let i = 1; i < l.length; i++) m = Math.min(m, segDist(x, y, l[i-1][0], l[i-1][1], l[i][0], l[i][1]).d); return m; }
+/** The same distance squared, without making an object: it is asked millions of times while the campus is laid out. */
+export function segD2(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, l = dx*dx + dy*dy; let t = l ? ((px - ax)*dx + (py - ay)*dy)/l : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const x = px - ax - dx*t, y = py - ay - dy*t; return x*x + y*y; }
+export function polyDist(x, y, p) { if (inPoly(x, y, p)) return 0; let m = 1e18; for (let i = 0, a = p[p.length-1]; i < p.length; i++) { const b = p[i], d = segD2(x, y, a[0], a[1], b[0], b[1]); if (d < m) m = d; a = b; } return Math.sqrt(m); }
+export function lineDist(x, y, l) { let m = 1e18; for (let i = 1; i < l.length; i++) { const a = l[i-1], b = l[i], d = segD2(x, y, a[0], a[1], b[0], b[1]); if (d < m) m = d; } return Math.sqrt(m); }
 
 /** Arc-length parameterised polyline in [x, z] world coordinates. */
 export class Line {
@@ -21,7 +23,7 @@ export class Line {
     const a = this.p[i-1], b = this.p[i], L = this.s[i] - this.s[i-1] || 1, t = (s - this.s[i-1]) / L, dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L;
     return { x: a[0] + dx * L * t - dz * off, z: a[1] + dz * L * t + dx * off, dx, dz };
   }
-  project(x, z) { let best = { d: 1e9 }; for (let i = 1; i < this.p.length; i++) { const r = segDist(x, z, ...this.p[i-1], ...this.p[i]); if (r.d < best.d) best = { d: r.d, s: this.s[i-1] + r.t * (this.s[i] - this.s[i-1]) }; } return best; }
+  project(x, z) { const p = this.p; let m = 1e18, k = 1; for (let i = 1; i < p.length; i++) { const d = segD2(x, z, p[i-1][0], p[i-1][1], p[i][0], p[i][1]); if (d < m) { m = d; k = i; } } if (p.length < 2) return { d: 1e9 }; const r = segDist(x, z, p[k-1][0], p[k-1][1], p[k][0], p[k][1]); return { d: r.d, s: this.s[k-1] + r.t*(this.s[k] - this.s[k-1]) }; }
 }
 
 /** Growable geometry buffer with vertex colours; everything static is merged through this. */
