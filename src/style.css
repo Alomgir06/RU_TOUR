@@ -89,3 +89,5 @@ summary { cursor: pointer; font-weight: 600; font-size: 18px; min-height: 46px; 
 @media (prefers-reduced-motion: reduce) { #poster { transition: none; } }
 /* guided tour with nothing in front of the picture */
 #tourShow { display: none; } .bare #tour, .bare #map, .bare #menu, .bare #panel, .bare #labels, .bare #places { display: none !important; } .bare #tourShow { display: block; position: fixed; left: 14px; bottom: calc(12px + var(--s)); background: rgba(15,42,32,.55); min-height: 44px; padding: 6px 14px; font-size: 16px; }
+
+.card .fine.maker { font-weight: 600; opacity: 1; margin-bottom: 4px; }

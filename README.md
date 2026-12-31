@@ -6,7 +6,7 @@
 
 An unofficial walkable 3D model of the University of Rajshahi campus. It is not made or endorsed by the university. `NOTES.md` says what is real and what is estimated.
 
-© Alomgir Hossain · [Website](https://alomgir-h.netlify.app/) · Map data © OpenStreetMap contributors (ODbL)
+© Alomgir Hossain, Department of Genetic Engineering and Biotechnology, session 2018-19 · [Website](https://alomgir-h.netlify.app/) · Map data © OpenStreetMap contributors (ODbL)
 
 ## Work on it
 
