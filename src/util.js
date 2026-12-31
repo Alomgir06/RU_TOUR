@@ -65,7 +65,7 @@ export class Geo {
     if (cap) { const e = this.n - seg - 1, p = pts.at(-1); const c = this.v(p.x, p.y, p.z, T.x, T.y, T.z, 0, 0, typeof col === 'function' ? col(pts.length-1, 0) : col); for (let j = 0; j < seg; j++) this.idx.push(e+j, e+j+1, c); }
   }
   /** Ellipsoid blob. */
-  ball(cx, cy, cz, rx, ry, rz, col, w = 8, h = 6) {
+  ball(cx, cy, cz, rx, ry, rz, col, w = 8, h = 6) { if (col?.leafy && rx > .24) { Geo.shrubs.push([cx, cy, cz, rx, ry, rz]); return this; } /* hedges and shrubs are drawn as real leaves in props.js */
     const s = this.n;
     for (let i = 0; i <= h; i++) for (let j = 0; j <= w; j++) { const a = i/h*Math.PI, b = j/w*Math.PI*2, x = Math.sin(a)*Math.cos(b), y = Math.cos(a), z = Math.sin(a)*Math.sin(b); this.v(cx+x*rx, cy+y*ry, cz+z*rz, x, y, z, j/w, i/h, col); }
     for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) { const a = s+i*(w+1)+j, b = a+w+1; this.idx.push(a, a+1, b, b, a+1, b+1); }
@@ -80,6 +80,7 @@ export class Geo {
   }
 }
 /** sRGB hex -> linear rgb triplet for vertex colours. */
+Geo.shrubs = [];
 export const rgb = (hex, k = 1) => { const c = new THREE.Color(hex); return [c.r * k, c.g * k, c.b * k]; };
 
 /** Cuts a large static mesh into square cells, so that only the cells in view are drawn. */

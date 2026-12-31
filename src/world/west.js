@@ -7,7 +7,7 @@ import { Kit, V, stall } from './campus.js';
 import { campus } from './light.js';
 import { clear } from './marks.js';
 import { auto, wheel } from './people.js';
-const C = { white: rgb(0xe8e8e2), cream: rgb(0xe5d3a4), brick: rgb(0x844c3f), brick2: rgb(0x74352b), maroon: rgb(0x6f2d33), blue: rgb(0x7fb2cc), dblue: rgb(0x3a6687), grey: rgb(0xa8a59d), dgrey: rgb(0x6f6d68), moss: rgb(0x77796a), black: rgb(0x1d1e20), steel: rgb(0xc7cbc8), beige: rgb(0xd8cda8), gate: rgb(0x3f86c0), stone: rgb(0xc99a62), pave: rgb(0xaaa398), earth: rgb(0xa08a6c), orange: rgb(0xc4633a), red: rgb(0xb42a2a), green: rgb(0x2c6e3f), leaf: rgb(0x47752f), leaf2: rgb(0x5d8a36), pink: rgb(0xd23f86), glass: rgb(0x39454b), yellow: rgb(0xe3b233), wood: rgb(0x7a5434) };
+const C = { white: rgb(0xe8e8e2), cream: rgb(0xe5d3a4), brick: rgb(0x844c3f), brick2: rgb(0x74352b), maroon: rgb(0x6f2d33), blue: rgb(0x7fb2cc), dblue: rgb(0x3a6687), grey: rgb(0xa8a59d), dgrey: rgb(0x6f6d68), moss: rgb(0x77796a), black: rgb(0x1d1e20), steel: rgb(0xc7cbc8), beige: rgb(0xd8cda8), gate: rgb(0x3f86c0), stone: rgb(0xc99a62), pave: rgb(0xaaa398), earth: rgb(0xa08a6c), orange: rgb(0xc4633a), red: rgb(0xb42a2a), green: rgb(0x2c6e3f), leaf: rgb(0x47752f), leaf2: rgb(0x5d8a36), pink: rgb(0xd23f86), glass: rgb(0x39454b), yellow: rgb(0xe3b233), wood: rgb(0x7a5434) }; for (const c of [C.leaf, C.leaf2]) if (c) c.leafy = true;
 /** Kit whose front (+v) looks along (ox, oz). */
 export const face = (scene, x, z, ox, oz) => new Kit(scene, x, z, oz, -ox);
 export const seg = (P, k, u0, v0, u1, v1) => { const a = k.at(u0, 0, v0), b = k.at(u1, 0, v1); P.segs.push([a[0], a[2], b[0], b[2], 'l']); };

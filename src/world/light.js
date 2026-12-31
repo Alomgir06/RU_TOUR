@@ -6,7 +6,7 @@ export const CANOPY_Y = 21;
 // Colour grade after the film curve: open up the shade, warm the lights, cool the darks, richer greens. One place, so every material and the sky agree.
 THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(/(vec3 ACESFilmicToneMapping[\s\S]*?)return saturate\( color \);/, `$1color=clamp(color,0.,1.);
 	color=pow(color,vec3(.86)); color=mix(color,color*color*(3.-2.*color),.22);
-	float gl=dot(color,vec3(.2126,.7152,.0722)); color=mix(vec3(gl),color,1.1);
+	float gl=dot(color,vec3(.2126,.7152,.0722)); color=mix(vec3(gl),color,1.0);
 	color*=mix(vec3(.93,1.,1.07),vec3(1.045,1.005,.94),smoothstep(.04,.6,gl));
 	return clamp( color, 0., 1. );`);
 export const U = {
@@ -59,8 +59,15 @@ export function campus(mat, opts = {}) {
     if (opts.ground) f = f.replace('varying vec3 vWP;', 'varying vec3 vWP; uniform sampler2D uTint;').replace('#include <map_fragment>', `#include <map_fragment>
       { float a=vnoise(vWP.xz*.045), b=vnoise(vWP.xz*.21+7.), c=siteAt(vWP.xz).r;
         vec2 tu=vec2((vWP.x+1050.)/3360.,1.-(vWP.z+1300.)/1860.); vec3 tn=texture2D(uTint,clamp(tu,.003,.997)).rgb/vec3(.103,.124,.093); // open-ground colour from Sentinel-2, relative to its mean
-        diffuseColor.rgb*=mix(vec3(1.),clamp(pow(tn,vec3(.95)),.45,1.9),.75); diffuseColor.rgb*=vec3(.84,1.,1.)*(.78+.42*a); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.08,1.05,.84),b*.55);
+        diffuseColor.rgb*=mix(vec3(1.),clamp(pow(tn,vec3(.95)),.45,1.9),.75); diffuseColor.rgb*=vec3(.90,1.02,.92)*(.78+.42*a); { float p1=vnoise(vWP.xz*.62+3.), p2=vnoise(vWP.xz*2.7+11.), p3=vnoise(vWP.zx*.16+5.); diffuseColor.rgb*=.72+.34*p1+.24*p2; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.21,.185,.085)*(.7+.6*p2),smoothstep(.55,.92,p3*.62+p2*.38)*.38); } // clumps, dry straw and shorter patches diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.08,1.05,.84),b*.55);
         float soil=smoothstep(.52,.86,b*.55+c*.5+vnoise(vWP.xz*1.7)*.22-.06); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.155,.112,.07)*(.75+.5*vnoise(vWP.xz*6.)),soil*${opts.ground.toFixed(2)}); }`);
+    if (opts.wear) f = f.replace('#include <map_fragment>', `#include <map_fragment>
+      { vec2 q=vMapUv*2.-1.; float n1=vnoise(vWP.xz*.55)-.5, n2=vnoise(vWP.xz*2.1+4.)-.5, n3=vnoise(vWP.xz*7.3)-.5; float e=length(q)*${opts.wear === 2 ? '.92' : '1.'}+n1*.55+n2*.38+n3*.2;
+        diffuseColor.a=smoothstep(${opts.wear === 2 ? '1.02,.72' : '.95,.35'},e)*${opts.wear === 2 ? '.97' : '.9'}*(1.-smoothstep(.86,1.,max(abs(q.x),abs(q.y)))); diffuseColor.rgb=mix(vec3(.30,.215,.125),vec3(.42,.325,.205),clamp(.5+n1*.9+n2*.6,0.,1.))*(.86+.3*(n3+.5)); }`); // trodden, dry soil
+    if (opts.mud) f = f.replace('#include <map_fragment>', `#include <map_fragment>
+      { float x=abs(vMapUv.x-.5)*2., n1=vnoise(vWP.xz*.5)-.5, n2=vnoise(vWP.xz*1.9+4.)-.5, n3=vnoise(vWP.xz*6.7)-.5, w=x+n1*.12+n2*.07; float rut=smoothstep(.17,.04,abs(w-.34)), mid=smoothstep(.17,.05,w+n3*.08), edge=smoothstep(.72,.98,w+n2*.12);
+        vec3 c=mix(vec3(.31,.225,.135),vec3(.40,.305,.19),clamp(.5+n1+n3*.7,0.,1.)); c=mix(c,vec3(.215,.15,.085)*(.85+.4*(n3+.5)),rut*.75); c=mix(c,vec3(.13,.15,.055)*(.7+.8*(n3+.5)),mid*smoothstep(-.12,.2,n2+n1*.6)*.85);
+        float wet=rut*smoothstep(.16,.34,vnoise(vWP.xz*.23+9.)-.35+n2*.2); c=mix(c,vec3(.085,.06,.038),wet*.85); diffuseColor=vec4(c*(.86+.28*(n3+.5)),1.-edge); }`); // earth road: wheel ruts, grass down the middle, damp hollows
     if (opts.det) f = f.replace('varying vec3 vWP;', 'varying vec3 vWP; uniform sampler2D uGrain; float detH=0., detN=0.;').replace('#include <map_fragment>', `#include <map_fragment>
       { float dd=distance(vWP,cameraPosition); detN=1.-smoothstep(4.,16.,dd);
         vec2 gp=${opts.det === 4 ? 'vec2(vWP.x+vWP.z*.83,vWP.y)' : 'vWP.xz'}; if(detN>0.){ float g1=texture2D(uGrain,gp*1.35).r-.5, g2=texture2D(uGrain,gp.yx*.47+.3).r-.5; float gs=(g1+g2*.7)*detN;
@@ -71,12 +78,12 @@ export function campus(mat, opts = {}) {
     if (opts.blob) f = f.replace('#include <color_fragment>', `#include <color_fragment>
       { vec3 w=vWP; float dd=distance(w,cameraPosition), e=1.-smoothstep(120.,320.,dd);
         float a=(vnoise(w.xy*.95)+vnoise(w.zy*.95+5.)+vnoise(w.xz*.95+9.))/3., b=(vnoise(w.xy*3.1+2.)+vnoise(w.zy*3.1)+vnoise(w.xz*3.1+7.))/3.;
-        diffuseColor.rgb*=mix(vec3(.27,.36,.30),vec3(1.2,1.2,1.0),smoothstep(.30,.68,mix(a,a*.5+b*.5,e))); }`); // leaf clumps and the gaps between them
+        diffuseColor.rgb*=mix(vec3(.24,.27,.22),vec3(1.0,.90,.80),smoothstep(.30,.68,mix(a,a*.5+b*.5,e))); }`); // leaf clumps and the gaps between them
     if (opts.grime) f = f.replace('#include <color_fragment>', `#include <color_fragment>
       { float s=vnoise(vec2((vWP.x+vWP.z)*.9,vWP.y*.16)), g=vnoise(vec2(vWP.x*.35+vWP.z*.31,vWP.y*.5)); 
         diffuseColor.rgb*=mix(1.,.70+.42*s,${opts.grime.toFixed(2)})*mix(.93,1.05,g); diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.70,.70,.60),diffuseColor.rgb,smoothstep(-.1,.75+.5*g,vWP.y)); }`);
     if (opts.bark) f = f.replace('#include <map_fragment>', `#include <map_fragment>
-      { float m=vnoise(vWP.xy*vec2(1.3,.55)+vWP.z), m2=vnoise(vec2(vWP.x+vWP.z,vWP.y*3.)*2.2); diffuseColor.rgb*=.80+.34*m; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.20,.235,.145),smoothstep(.60,.86,m2*.55+m*.5)*smoothstep(13.,1.,vWP.y)*.6); }`).replace('#include <color_fragment>', `{ float wc=vColor.r; if(wc>2.5) diffuseColor.rgb=vec3(.36,.035,.025)*(.8+.4*vnoise(vWP.xz*7.+vWP.y*5.)); else if(wc>1.5) diffuseColor.rgb=mix(vec3(.80,.78,.71),diffuseColor.rgb,.12+.5*smoothstep(.55,.9,vnoise(vWP.xz*5.+vWP.y*3.5)))*mix(vec3(.55,.45,.34),vec3(1.),smoothstep(-.05,.5+.25*vnoise(vWP.xz*3.),vWP.y)); else diffuseColor.rgb*=vColor.rgb; }`);
+      { float m=vnoise(vWP.xy*vec2(1.3,.55)+vWP.z), m2=vnoise(vec2(vWP.x+vWP.z,vWP.y*3.)*2.2); diffuseColor.rgb*=.80+.34*m; if(vColor.r<.6){ float fa=vWP.x+vWP.z*.83, f1=vnoise(vec2(fa*13.,vWP.y*1.5)), f2=vnoise(vec2(fa*31.,vWP.y*4.)); diffuseColor.rgb*=.5+.62*smoothstep(.22,.7,f1*.65+f2*.35); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.33)))*vec3(1.08,1.,.9),.45); } /* fissured grey-brown bark */ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.20,.235,.145),smoothstep(.60,.86,m2*.55+m*.5)*smoothstep(13.,1.,vWP.y)*.6); }`).replace('#include <color_fragment>', `{ float wc=vColor.r; if(wc>2.5) diffuseColor.rgb=vec3(.36,.035,.025)*(.8+.4*vnoise(vWP.xz*7.+vWP.y*5.)); else if(wc>1.5) diffuseColor.rgb=mix(vec3(.80,.78,.71),diffuseColor.rgb,.12+.5*smoothstep(.55,.9,vnoise(vWP.xz*5.+vWP.y*3.5)))*mix(vec3(.55,.45,.34),vec3(1.),smoothstep(-.05,.5+.25*vnoise(vWP.xz*3.),vWP.y)); else diffuseColor.rgb*=vColor.rgb; }`);
     if (opts.leaf) f = f.replace('#include <alphatest_fragment>', '{ vec2 px=fwidth(vMapUv)*256.; diffuseColor.a*=1.+max(0.,log2(max(px.x,px.y)))*.32; }\n#include <alphatest_fragment>'); // keep distant crowns full
     if (opts.leaf || opts.tuft || opts.thin) f = f.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(vNormal);');
     f = f.replace('#include <lights_fragment_begin>', `float cLit=sunThrough(vWP); vec3 cSite=siteAt(vWP.xz);

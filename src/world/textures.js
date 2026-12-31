@@ -21,9 +21,9 @@ export function grain() {
   return tex(c, false);
 }
 export function grass() {
-  const S = 1024, [c, g] = canvas(S), r = rng(11); g.fillStyle = '#5b6636'; g.fillRect(0, 0, S, S);
+  const S = 1024, [c, g] = canvas(S), r = rng(11); g.fillStyle = '#626539'; g.fillRect(0, 0, S, S);
   for (let i = 0; i < 500; i++) { const x = r()*S, y = r()*S, a = 20 + r()*70, col = ['88,98,50','70,82,40','116,110,64','108,92,62'][i%4]; wrapDraw(S, S, x, y, a, (px, py) => { const q = g.createRadialGradient(px, py, 0, px, py, a); q.addColorStop(0, `rgba(${col},.35)`); q.addColorStop(1, `rgba(${col},0)`); g.fillStyle = q; g.fillRect(px-a, py-a, a*2, a*2); }); }
-  for (let i = 0; i < 42000; i++) { const x = r()*S, y = r()*S, a = r()*6.3, l = 4 + r()*11, h = 66 + r()*34; g.strokeStyle = `hsla(${h-4},${24+r()*22}%,${19+r()*28}%,.55)`; g.lineWidth = .7 + r(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a)*l, y + Math.sin(a)*l); g.stroke(); }
+  for (let i = 0; i < 42000; i++) { const x = r()*S, y = r()*S, a = r()*6.3, l = 4 + r()*11, h = 56 + r()*34; g.strokeStyle = `hsla(${h-4},${20+r()*20}%,${19+r()*28}%,.55)`; g.lineWidth = .7 + r(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a)*l, y + Math.sin(a)*l); g.stroke(); }
   return tex(c);
 }
 /** One texture spans the full carriageway width (u) and 12 m of length (v). */
@@ -65,7 +65,7 @@ export function leaves(broad = false) {
     const sprays = broad ? 150 : 135;
     for (let i = 0; i < sprays; i++) {
       const a = r()*6.283, d = Math.sqrt(r())*Q*.40, x = Math.cos(a)*d, y = Math.sin(a)*d, L = broad ? 26 + r()*20 : 42 + r()*30, dir = a + (r()-.5)*2.2, li = (i/sprays);
-      const hue = broad ? 86 + r()*18 : 77 + r()*20, sat = (broad ? 30 : 27) + r()*18, lum = (broad ? 13 : 17) + li*14 + r()*8;
+      const hue = broad ? 77 + r()*22 : 70 + r()*22, sat = (broad ? 24 : 24) + r()*16, lum = (broad ? 17 : 19) + li*15 + r()*8;
       g.save(); g.translate(x, y); g.rotate(dir);
       if (broad) { g.fillStyle = `hsl(${hue},${sat}%,${lum}%)`; g.beginPath(); g.ellipse(L/2, 0, L/2, L*.15, 0, 0, 7); g.fill(); g.strokeStyle = `hsla(${hue},30%,${lum+14}%,.5)`; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 0); g.lineTo(L, 0); g.stroke(); }
       else { g.strokeStyle = `hsl(${hue-20},30%,28%)`; g.lineWidth = 1.1; g.beginPath(); g.moveTo(0, 0); g.lineTo(L, 0); g.stroke();

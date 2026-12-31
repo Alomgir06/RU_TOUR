@@ -8,6 +8,7 @@ import { frontage } from './front.js';
 import { art } from './art.js';
 import { roadside } from './roadside.js';
 import { flat } from './ground.js';
+import { avenue, fields } from './fields.js';
 import { campus } from './light.js';
 export async function extras(scene, P, tick) {
   { // Golden Jubilee Tower: the reports only say "beside the main gate", so it takes the first free lawn to its east
@@ -16,5 +17,5 @@ export async function extras(scene, P, tick) {
   for (const [i, [e, n, name]] of [[513, 94, 'রুস্তম টি স্টল'], [287, 360, 'আয়নাল টি স্টোর'], [287, 329, 'রাজু টি স্টল'], [-171, -347, 'ইদু স্টল'], [282, 346, ''], [180, 324, 'কালাম ফুড কর্নার']].entries()) { let x = e, z = -n, q = near(P, x, z); for (let k = 0; k < 160 && (!P.free(x, z, 3.2) || P.trees.some(t => Math.hypot(t.x-x, t.z-z) < 2.8)); k++) { const a = k*2.4, R = 1.1*Math.sqrt(k+1); x = e + Math.cos(a)*R; z = -n + Math.sin(a)*R; } stall(scene, P, x, z, name, i+1); P.stalls = [...(P.stalls || []), [x, z]]; }
   const long = (id, len) => { const f = P.green.find(q => q.id === id); if (!f) return null; let b = [0, 1, 0], c = f.poly.reduce((a, p) => [a[0]+p[0]/f.poly.length, a[1]+p[1]/f.poly.length], [0, 0]); f.poly.forEach((p, i) => { const q = f.poly[(i+1)%f.poly.length], l = Math.hypot(q[0]-p[0], q[1]-p[1]); if (l > b[2]) b = [(q[0]-p[0])/l, (q[1]-p[1])/l, l]; }); return [...c, b[0], b[1], Math.min(len, b[2]*.8)]; };
   goals(scene, [['1189558851', 80], ['204883372', 95], ['1195990215', 95]].map(q => long(...q)).filter(Boolean));
-  await tick(); const up = marks(scene, P); await tick(); west(scene, P); await tick(); const fr = frontage(scene, P); await tick(); const ar = art(scene, P, rail); await tick(); await roadside(scene, P); openHall(P); await tick(); return { rail, update(t, dt, p) { rail?.update(t); up?.(t, dt, p); fr?.(); ar(t, dt); P.railpos ||= () => rail?.pos; } };
+  await tick(); const up = marks(scene, P); await tick(); west(scene, P); await tick(); const fr = frontage(scene, P); await tick(); const ar = art(scene, P, rail); await tick(); await roadside(scene, P); avenue(P); await tick(); const fi = fields(scene, P); openHall(P); await tick(); return { rail, update(t, dt, p) { rail?.update(t); up?.(t, dt, p); fr?.(); ar(t, dt); fi(t, p); P.railpos ||= () => rail?.pos; } };
 }

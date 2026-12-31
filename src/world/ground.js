@@ -4,7 +4,7 @@ import { D } from '../layout.js';
 import { campus } from './light.js';
 import * as T from './textures.js';
 const off = (m, n) => { m.polygonOffset = true; m.polygonOffsetFactor = -n; m.polygonOffsetUnits = -n*4; return m; };
-function ribbon(g, line, half, y, vScale, uMetres) { // mitred strip, cut into short pieces: long triangles lose depth precision under the visitor's feet
+export function ribbon(g, line, half, y, vScale, uMetres) { // mitred strip, cut into short pieces: long triangles lose depth precision under the visitor's feet
   const pts = []; line.forEach((p, i) => { if (i) { const a = line[i-1], k = Math.ceil(Math.hypot(p[0]-a[0], p[1]-a[1])/8); for (let j = 1; j < k; j++) pts.push([a[0]+(p[0]-a[0])*j/k, a[1]+(p[1]-a[1])*j/k]); } pts.push(p); });
   const n = pts.length, b = g.n; let v = 0;
   for (let i = 0; i < n; i++) { const p = pts[i], a = pts[Math.max(0, i-1)], c = pts[Math.min(n-1, i+1)]; let d1 = [p[0]-a[0], p[1]-a[1]], d2 = [c[0]-p[0], c[1]-p[1]]; const l1 = Math.hypot(...d1) || 0, l2 = Math.hypot(...d2) || 0; if (!l1) d1 = d2; if (!l2) d2 = d1; const u1 = Math.hypot(...d1) || 1, u2 = Math.hypot(...d2) || 1; let nx = -(d1[1]/u1 + d2[1]/u2), nz = d1[0]/u1 + d2[0]/u2; const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; const mit = Math.min(1.6, 1/Math.max(.5, Math.abs(nx*(-d2[1]/u2) + nz*(d2[0]/u2)))); v += l1; const U = uMetres ? half*2/uMetres : 1; g.v(p[0]-nx*half*mit, y, p[1]-nz*half*mit, 0, 1, 0, 0, v*vScale); g.v(p[0]+nx*half*mit, y, p[1]+nz*half*mit, 0, 1, 0, U, v*vScale); }
@@ -38,15 +38,15 @@ export function ground(scene, P) {
   if (wa.n) { waterM = off(new THREE.MeshStandardMaterial({ color: 0x3d5344, roughness: .12, metalness: .25 }), 2); waterM.onBeforeCompile = sh => { sh.uniforms.uTime = waterM.userData.t = { value: 0 }; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>', '#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uTime; float wh(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); } float wv(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(wh(i),wh(i+vec2(1,0)),f.x),mix(wh(i+vec2(0,1)),wh(i+vec2(1,1)),f.x),f.y); }').replace('#include <normal_fragment_maps>', 'float wf=1./(1.+length(vW-cameraPosition)*.05); vec2 wq=vW.xz; vec3 wn=normalize(vec3(.09*wf*(wv(wq*1.3+uTime*.35)+wv(wq*3.1-uTime*.5)-1.),1.,.09*wf*(wv(wq*1.5+9.-uTime*.3)+wv(wq*2.7+31.+uTime*.45)-1.))); normal=normalize((viewMatrix*vec4(wn,0.)).xyz);'); }; add(wa, waterM);
     const bk = new Geo(), c = rgb(0x7b6a4a); for (const q of P.water) q.poly.forEach((a, i) => { const b = q.poly[(i+1)%q.poly.length], l = Math.hypot(b[0]-a[0], b[1]-a[1]); if (l > .3) bk.box((a[0]+b[0])/2, .06, (a[1]+b[1])/2, l/2+.3, .1, .55, c, (b[0]-a[0])/l, (b[1]-a[1])/l); }); add(bk, campus(new THREE.MeshLambertMaterial({ vertexColors: true }), { grime: .8 })); }
   // Pitches
-  const gr = new Geo(); for (const q of P.green) if (/pitch|playground|stadium|sports/.test(q.kind)) flat(gr, q.poly, .012, 2.6, q.holes || []); add(gr, off(campus(new THREE.MeshLambertMaterial({ map: gt, color: 0xc0d6cc }), { ground: .5, det: 2 }), 1));
+  const gr = new Geo(); for (const q of P.green) if (/pitch|playground|stadium|sports/.test(q.kind)) flat(gr, q.poly, .012, 2.6, q.holes || []); add(gr, off(campus(new THREE.MeshLambertMaterial({ map: gt, color: 0xdde8c6 }), { ground: .35, det: 2 }), 1));
   const lt = litter(scene, P); return { litter: lt, parts: lt.parts, waterM };
 }
 /** Fallen leaves and grass tufts, instanced in 45 m cells so that only nearby ones are drawn. */
 function litter(scene, P) {
-  const r = rng(77), L = P.line, cells = [], tm = campus(new THREE.MeshLambertMaterial({ map: T.tuft(), color: 0xd6c9a4, alphaTest: .4, side: THREE.DoubleSide }), { tuft: 1 });
+  const r = rng(77), L = P.line, cells = [], tm = campus(new THREE.MeshLambertMaterial({ map: T.tuft(), color: 0xd6c9a4, alphaTest: .4, side: THREE.DoubleSide }), { tuft: 1, ground: .6 });
   const lm = campus(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), { thin: 1 });
   const lg = new Geo(); { const b = lg.n; [[-.5,0],[-.15,-.22],[.35,-.16],[.55,0],[.35,.16],[-.15,.22]].forEach(p => lg.v(p[0]*.115, Math.abs(p[1])*.05, p[1]*.115, 0, 1, 0)); lg.idx.push(b, b+5, b+1, b+1, b+5, b+4, b+1, b+4, b+2, b+2, b+4, b+3); } const leaf = lg.build();
-  const tg = new Geo(); for (const a of [0, 1.05, 2.1]) { const c = Math.cos(a)*.3, s = Math.sin(a)*.3, b = tg.n; tg.v(-c,-.02,-s,0,1,0,0,0); tg.v(c,-.02,s,0,1,0,1,0); tg.v(c,.34,s,0,1,0,1,1); tg.v(-c,.34,-s,0,1,0,0,1); tg.idx.push(b,b+1,b+2,b,b+2,b+3); } const tuftG = tg.build();
+  const tg = new Geo(); for (const a of [0, 1.05, 2.1]) { const c = Math.cos(a)*.38, s = Math.sin(a)*.38, b = tg.n; tg.v(-c,-.02,-s,0,1,0,0,0); tg.v(c,-.02,s,0,1,0,1,0); tg.v(c,.34,s,0,1,0,1,1); tg.v(-c,.34,-s,0,1,0,0,1); tg.idx.push(b,b+1,b+2,b,b+2,b+3); } const tuftG = tg.build();
   const cols = [0xa98a42, 0x8a6a36, 0xc2a75c, 0x77703a, 0x9b7440, 0xb9b06a].map(c => new THREE.Color(c)), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), UP = new THREE.Vector3(1,1,1);
   for (let c = 0; c*45 < L.length; c++) {
     const N = 1700, M = 1100, a = new THREE.InstancedMesh(leaf, lm, N), b = new THREE.InstancedMesh(tuftG, tm, M); let n = 0;

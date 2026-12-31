@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Geo, rgb, rng } from '../util.js';
 import { campus } from './light.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), R = .14;
-const FIELDS = ['1189558851', '204883372', '1195990215'];
+const FIELDS = ['1189558851', '204883372', '1195990215', '204839298'];
 // near which place each cat lives, how it sits, its two colours and its name
 const CATS = [['culvert', 0, 0xc98842, 0xf3e6cf, 'লালু', 'Lalu'], ['enamul', 1, 0x2b2b2b, 0xe9e5dc, 'কালু', 'Kalu'], ['tut', 0, 0xe8e2d4, 0xc48a4c, 'তুলতুলি', 'Tultuli'], ['1096871575', 1, 0x8b8a86, 0xdcd9d2, 'মেঘ', 'Megh'], ['iblishtea', 0, 0xd2954d, 0xf5ead6, 'চা-পাতা', 'Cha-pata'], ['silsila', 1, 0x4a4038, 0xb89a72, 'কাজল', 'Kajol'], ['fine', 0, 0xf1ece2, 0x33302d, 'তুলি', 'Tuli'], ['mid', 1, 0xb8733a, 0x33291f, 'শিরীষ', 'Shirish']];
 function catGeo(pose, a, b) {

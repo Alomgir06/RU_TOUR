@@ -8,7 +8,7 @@ import { clear } from './marks.js';
 import { face, seg, hedge, leaves } from './west.js';
 import { evening } from './evening.js';
 import { person, SC as S } from './shops.js';
-const C = { tile: rgb(0x71838a), joint: rgb(0x55656c), step: rgb(0xd6d2c4), step2: rgb(0xb9b5a8), maroon: rgb(0x6b1f26), conc: rgb(0xa8a59b), dark: rgb(0x34291f), white: rgb(0xeceeec), glass: rgb(0x37444c), sign: rgb(0x24466b), clay: rgb(0x8a7360), stone: rgb(0x8f8d84), terra: rgb(0x9a5638), plaster: rgb(0xd5d3cb), leaf: rgb(0x4d8a34), leaf2: rgb(0x6ba03f), tub: rgb(0x1f7f72), croton: rgb(0xc9b02f), steel: rgb(0xb8bdbd), black: rgb(0x1f2022), red: rgb(0xb8262b), bark: rgb(0x8d9a55) };
+const C = { tile: rgb(0x71838a), joint: rgb(0x55656c), step: rgb(0xb3ada0), step2: rgb(0x9c978a), maroon: rgb(0x6b1f26), conc: rgb(0xa8a59b), dark: rgb(0x34291f), white: rgb(0xeceeec), glass: rgb(0x37444c), sign: rgb(0x24466b), clay: rgb(0x8a7360), stone: rgb(0x8f8d84), terra: rgb(0x9a5638), plaster: rgb(0xd5d3cb), leaf: rgb(0x4d8a34), leaf2: rgb(0x6ba03f), tub: rgb(0x1f7f72), croton: rgb(0xc9b02f), steel: rgb(0xb8bdbd), black: rgb(0x1f2022), red: rgb(0xb8262b), bark: rgb(0x8d9a55) }; for (const c of [C.leaf, C.leaf2]) if (c) c.leafy = true;
 const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }, mesh = (scene, g, m, cast = true) => { const o = new THREE.Mesh(g.build(), m); o.castShadow = cast; o.receiveShadow = true; scene.add(o); return o; };
 
 /** Memorial: square tapering tower of broken brick inside a round sunken well, on a tiled court reached by two broad flights of steps. */

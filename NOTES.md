@@ -140,3 +140,12 @@ Looked at only, none copied into the project: about 170 Wikimedia Commons photos
 - `scripts/every-place.mjs`: a picture from every entry of the place list, looked through by eye.
 - `npm run shots`: refreshes `screenshots/`.
 - Not measured: frame rate on a real phone. The test machine has no graphics card. The page starts with the full picture; below 27 fps it leaves out shadows and far detail step by step, but keeps the resolution. The menu has a button for a sharp, light or automatic picture.
+
+## Fields, courts and the hall road (December 2026)
+
+- Shabash Bangladesh field: outline mapped. Worn patches, football, seated spectators, the "ru.ac.bd" letters on a pebble-dash base and the tall trees along the gate road follow video stills (YouTube 4d0sseaolHw, QRzE86lcrQ4, nkXNMZcR98k). The letters' exact spot, the position of the goals and the species of the trees are estimates. Trees by the gate road keep the positions of the canopy data; close neighbours were thinned.
+- Habibur Rahman field: outline mapped. Sandy margins and cricket follow stills of a night match there (tZXILBVoS30); the place of the strip and the paths are estimates.
+- Badminton courts at Deans Complex, the mango orchard, Poribohon market, and the Third and Fourth Science buildings come from a former student's description, the one by the Siraji building from news reports. Size and markings are standard; exact spots are estimates, the most open level place near by.
+- The earth road past the mulberry garden and the sugarcane beside the road to the mass-grave memorial come from the same description; plot outlines are estimates.
+- Roadside trees are now only added where the canopy data shows trees near by, so open stretches stay open.
+- Players, spectators and all other people are invented.

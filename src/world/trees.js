@@ -7,7 +7,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 function limb(from, dir, len, bend, r, n = 5) { // curved limb, bend > 0 lifts the tip, < 0 flattens it
   const pts = [from.clone()], d = dir.clone().normalize(), p = from.clone();
-  for (let i = 0; i < n; i++) { d.y += bend / n; d.x += (r()-.5)*.16; d.z += (r()-.5)*.16; d.normalize(); p.addScaledVector(d, len / n); pts.push(p.clone()); }
+  for (let i = 0; i < n; i++) { d.y += bend / n; d.x += (r()-.5)*.3; d.z += (r()-.5)*.3; d.normalize(); p.addScaledVector(d, len / n); pts.push(p.clone()); }
   return { pts, dir: d };
 }
 const taper = (a, b, n) => Array.from({ length: n }, (_, i) => lerp(a, b, i / (n - 1)));
@@ -86,7 +86,7 @@ function cards(tips, per, size, r, centre, flat) {
 /** Rounded, dense, dark tree for orchards and background planting (mango-like). */
 function mango(seed) {
   const r = rng(seed), H = 9.5 + r()*3.5, bark = [new Geo(), new Geo(), new Geo()], tips = [], w = [.42, .36, .30], h0 = 1.8 + r()*.7;
-  const tr = [V(0,-.2,0), V(.05,h0*.5,.05), V((r()-.5)*.4,h0,(r()-.5)*.4)]; bark[0].tube(tr, [.42,.3,.27], 8, w); bark[1].tube(tr, [.4,.3,.27], 5, w); bark[2].tube([tr[0], tr[2]], [.4,.27], 4, w);
+  const tr = [V(0,-.2,0), V(.05,h0*.5,.05), V((r()-.5)*.4,h0,(r()-.5)*.4)]; bark[0].tube(tr, [.42,.3,.27], 8, w); bark[1].tube(tr, [.4,.3,.27], 5, w); bark[2].tube([tr[0], tr[2], V(0, H*.5, 0)], [.4,.27,.12], 4, w); bark[1].tube([tr[2], V(0, H*.5, 0)], [.25,.1], 4, w);
   for (let i = 0; i < 5; i++) { const a = i*1.257 + r()*.6, L = limb(tr[2], V(Math.cos(a)*.95, .85, Math.sin(a)*.95), 3.4 + r(), .1, r, 3); bark[0].tube(L.pts, [.17,.13,.09,.05], 5, w); if (i%2) bark[1].tube([L.pts[0], L.pts[3]], [.17,.05], 3, w); }
   const R = H*.5, cy = h0 + (H-h0)*.5; for (let i = 0; i < 74; i++) { const y = 1 - 1.72*(i+.5)/74, s = Math.sqrt(1-y*y), a = i*2.39996, k = .74 + r()*.26; tips.push(V(Math.cos(a)*s*R*k, cy + y*(H-h0)*.5*k, Math.sin(a)*s*R*k)); }
   for (let i = 0; i < 22; i++) { const y = .9 - 1.5*(i+.5)/22, q = Math.sqrt(1-y*y), a = i*2.39996; tips.push(V(Math.cos(a)*q*R*.42, cy + y*(H-h0)*.24, Math.sin(a)*q*R*.42)); }
@@ -103,9 +103,9 @@ function tall(seed) {
 }
 /** Rain tree / old koroi beside the inner roads: short thick bole, heavy limbs thrown outwards, one wide flat umbrella. */
 function rain(seed) {
-  const r = rng(seed), H = 14.5 + r()*2.5, h0 = 2.7 + r()*1.3, R0 = .42 + r()*.13, w = [.40, .385, .345], bark = [new Geo(), new Geo(), new Geo()], pads = [], lobes = 5, ph = r()*6, lean = (r()-.5)*.7, C = V(lean, h0, lean*.4);
-  const hs = [-.3, .15, .6, 1.3, h0*.75, h0 + .5], rad = y => { const f = Math.exp(-Math.max(0, y)*1.3)*.75, top = Math.max(0, (y - h0 + .4)/1.1); return a => R0*(1 + f*(.6 + .4*Math.cos(a*lobes + ph)))*(1 - .55*top)*(1 + .06*Math.cos(a*3 + ph)); }, at = y => V(lean*(y/h0)**2, y, lean*.4*(y/h0)**2); bark[0].tube(hs.map(at), hs.map(rad), 14, w); bark[1].tube([0, 2, 5].map(i => at(hs[i])), [R0*1.6, R0, R0*.5], 7, w); bark[2].tube([at(-.3), at(h0)], [R0*1.3, R0*.7], 4, w);
-  const n = 5 + (r()*2|0), a0 = r()*6.28; for (let i = 0; i < n; i++) { const a = a0 + i/n*6.283 + (r()-.5)*.5, L = limb(V(C.x, C.y - .35, C.z), V(Math.cos(a), .95 + r()*.55, Math.sin(a)), 10.2 + r()*2.4, -.35, r, 6), r1 = R0*(.56 - n*.03 + r()*.1); bark[0].tube(L.pts, taper(r1, r1*.16, 7), 7, w); bark[1].tube([0, 2, 4, 6].map(k => L.pts[k]), [r1, r1*.7, r1*.4, r1*.16], 4, w); if (i%2) bark[2].tube([L.pts[0], L.pts[3], L.pts[6]], [r1, r1*.55, r1*.2], 3, w); pads.push([L.pts[6], 2.5 + r()*.7]);
+  const r = rng(seed), H = 14.5 + r()*2.5, h0 = 2.7 + r()*1.5, R0 = .33 + r()*.13, w = [.47, .44, .39], bark = [new Geo(), new Geo(), new Geo()], pads = [], lobes = 5, ph = r()*6, lean = (r()-.5)*.7, C = V(lean, h0, lean*.4);
+  const hs = [-.3, .15, .6, 1.3, h0*.75, h0 + .5], rad = y => { const f = Math.exp(-Math.max(0, y)*2.7)*.62, top = Math.max(0, (y - h0 + .4)/1.1); return a => R0*(1 + f*(.6 + .4*Math.cos(a*lobes + ph)))*(1 - .55*top)*(1 + .06*Math.cos(a*3 + ph)); }, at = y => V(lean*(y/h0)**2, y, lean*.4*(y/h0)**2); bark[0].tube(hs.map(at), hs.map(rad), 14, w); bark[1].tube([0, 2, 5].map(i => at(hs[i])), [R0*1.6, R0, R0*.5], 7, w); bark[2].tube([at(-.3), at(h0)], [R0*1.3, R0*.7], 4, w);
+  const n = 5 + (r()*2|0), a0 = r()*6.28; for (let i = 0; i < n; i++) { const a = a0 + i/n*6.283 + (r()-.5)*.5, L = limb(V(C.x, C.y - .9 + r()*.7, C.z), V(Math.cos(a), 1.7 + r()*1.1, Math.sin(a)), 10.6 + r()*2.4, -1.05 - r()*.3, r, 6), r1 = R0*(.6 - n*.035 + r()*.14); bark[0].tube(L.pts, taper(r1, r1*.16, 7), 7, w); bark[1].tube([0, 2, 4, 6].map(k => L.pts[k]), [r1, r1*.7, r1*.4, r1*.16], 4, w); if (i%2) bark[2].tube([L.pts[0], L.pts[3], L.pts[6]], [r1, r1*.55, r1*.2], 3, w); pads.push([L.pts[6], 2.5 + r()*.7]);
     for (let j = 0; j < 4; j++) { const s = L.pts[2 + j], b = a + (j%2 ? 1 : -1)*(.6 + r()*.7), M = limb(s, V(Math.cos(b), .8, Math.sin(b)), 3.8 + r()*1.6, -.4, r, 4), r2 = r1*(.42 - j*.05); bark[0].tube(M.pts, taper(r2, r2*.25, 5), 5, w); pads.push([M.pts[4], 1.9 + r()*.8]); } }
   for (const [k, q] of [[1, 0], [6, 3.4], [10, 6.6], [13, 9]]) for (let i = 0; i < k; i++) { const a = i/k*6.283 + q, d = q*(.9 + r()*.2); if (r() < .14) continue; pads.push([V(C.x + Math.cos(a)*d, H*(1 - .3*(d/9.4)**2) - .6 + (r()-.5)*1.2, C.z + Math.sin(a)*d), 2 + r()*.9]); }
   return { bark, leaf: [[13, 1.7], [5, 3], [2, 5.2]].map(([k, sz]) => padCards(pads, k, sz, r)) };
