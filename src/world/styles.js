@@ -11,9 +11,9 @@ export const STYLE = {
   // Faculty of Fine Arts: white main block (its porch is modelled in art.js); the old single-storey house carries murals
   r14505254: { style: W(0xe6eaea, 0xf0f2f1, 0x8b8f90), veranda: false, court: true, n: 3, nosign: true }, 554384014: { style: W(0xd98a4a, 0xd7c9a2, 0x7c4a3a), veranda: false, n: 1, nosign: true },
   // First Science: white galleries behind red columns, white perforated balustrades
-  1095670064: { style: W(0xdedcd3), pier: 0xb23a2a, rail: 'jali', veranda: true, n: 3, floor: 3.9 },
+  1095670064: { style: W(0xdedcd3), pier: 0x93392f, rail: 'jali', veranda: true, n: 3, floor: 3.9 },
   // Second Science: the same family, four floors
-  1095670065: { style: W(0xdedcd3), pier: 0xb0392b, rail: 'jali', veranda: true, court: true, n: 4, floor: 3.6 },
+  1095670065: { style: W(0xdedcd3), pier: 0x8f382e, rail: 'jali', veranda: true, court: true, n: 4, floor: 3.6 },
   // Rabindranath Tagore building: grey-cream bands with solid parapets
   1095670059: { style: W(0xc9c5ba, 0xdad7cd, 0x86837b), veranda: true, court: true, rail: 'solid' },
   // Third Science: white open galleries, solid parapets
@@ -26,7 +26,7 @@ export const STYLE = {
   // Rajshahi University School: brick red with white bands
   1046802510: { style: W(0x9a5049, 0xd8d0c8, 0x6f4a44), veranda: false, n: 2 },
   // Habibur Rahman Hall: brick-red blocks with a pale ground floor, seen across its pond
-  1095670068: { style: W(0x96504a, 0xcbb1a6, 0xc9bfb4), veranda: false, court: true },
+  1095670068: { style: W(0x864640, 0xcbb1a6, 0xc9bfb4), veranda: false, court: true },
   // Shah Makhdum Hall: blue-grey bands, white sunshades
   1095670077: { style: W(0xa3b0bc, 0xe4e5e2, 0x8a8a86), veranda: false, court: true },
   // Madar Bux Hall: red brick with rows of slim vertical fins

@@ -149,3 +149,11 @@ Looked at only, none copied into the project: about 170 Wikimedia Commons photos
 - The earth road past the mulberry garden and the sugarcane beside the road to the mass-grave memorial come from the same description; plot outlines are estimates.
 - Roadside trees are now only added where the canopy data shows trees near by, so open stretches stay open.
 - Players, spectators and all other people are invented.
+
+## Entrances and people (December 2026)
+
+- Entrances (`src/world/porches.js`) shaped by eye from published pictures: Agriculture, Deans Complex, First, Second and Fourth Science, IBA, Madar Bux, Shah Makhdum, Ameer Ali, Rajshahi University School (Wikimedia Commons), Abdul Latif Hall (YouTube CneDyDH3q-M), the board at Second Science (YouTube 07TxPLxyAL0). Sizes in metres are estimates, and the entrance stands on the side nearest a road. IBA's deep portico is cut short because the mapped road passes right in front of it.
+- No usable picture of the gate was found for Habibur Rahman, Ziaur Rahman, Matihar, Sher-e-Bangla, Zoha, Suhrawardy and Bijoy-24 halls, the international dormitory, Third Science, Siraji, Tagore, Geology and the model school: they have the usual campus porch with their own name; colours of these porches are estimates.
+- The portrait mosaic beside Sher-e-Bangla Hall is left out, as no real person is modelled.
+- People (`src/world/figure.js`) are invented: heads, hands and clothes are generated, faces and cloth are painted by code. The detailed figures are used within 15 m.
+- Walkers, bicycles and rickshaws step aside for one another and for the visitor; the visitor slides round people and vehicles. If the way stays blocked for about a second the visitor may pass, so nobody gets stuck.
