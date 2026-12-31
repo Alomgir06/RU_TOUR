@@ -13,5 +13,5 @@ An unofficial walkable 3D model of the University of Rajshahi campus. It is not 
 - `npm install`, then `npm run dev`. Build: `npm run build` (output in `dist/`, relative paths).
 - `npm run single` writes `ru-campus-offline.html`, one file that opens with a double-click.
 - Tests: `npm test`, `npm run check`. They need Playwright with Chromium.
-- Every push to `main` is published by Vercel (`vercel.json`).
+- The site is on Vercel (project `rutour`, settings in `vercel.json`). A push does not publish by itself: deploy `main` to production in Vercel.
 - Visitor counter and guest book: `server/README.md`.
