@@ -11,7 +11,7 @@
     "shots": "node scripts/screenshots.mjs",
     "check": "node scripts/check-scene.mjs",
     "single": "node scripts/single-file.mjs",
-    "test": "for v in desk phone; do for t in move menus about tour inside walk sit extras play; do node scripts/test-ui.mjs $v '' $t || exit 1; done; done"
+    "test": "for v in desk phone; do for t in move menus about tour inside walk sit extras play side; do node scripts/test-ui.mjs $v '' $t || exit 1; done; done"
   },
   "dependencies": {
     "@fontsource/hind-siliguri": "^6.0.0",

@@ -75,7 +75,7 @@ Rebuilt from the project owner's two photos and seven Commons photos: gallery of
 
 - Halls, roads and ponds: mapped positions. Gates and fronts of Monnujan, Rokeya, Tapashi Rabeya, Khaleda Zia, Rahamatunnesa and July-36 halls: from still frames of YouTube videos. No photo was found of the Aparajita Hall gate, so that one is a plain type.
 - Rokeya Hall's front is put on the east side because the drone picture shows the entrance block across the ends of the long wings, and the footprint has it there.
-- Guesses: where each gate stands on its boundary, the line and kind of the walls between gates, wall colours in the shade, all carts, stalls, seats, poles and parked autos, and the trees that fill gaps along the two roads. The portrait panel at Rokeya Hall is left blank.
+- Guesses: where each gate stands on its boundary, the line and kind of the walls between gates, wall colours in the shade, all carts, stalls, seats, poles and parked autos, and the trees that fill gaps along the two roads. The portrait panel at Rokeya Hall is left blank. The blue name board at the turn to Monnujan Hall is an added signpost, and the trees between the road and that hall are thinned so that it can be seen.
 
 ## Front of the university
 
@@ -139,4 +139,4 @@ Looked at only, none copied into the project: about 170 Wikimedia Commons photos
 - `npm test`: real keyboard, mouse and touch input in headless Chromium, desktop and phone size.
 - `scripts/every-place.mjs`: a picture from every entry of the place list, looked through by eye.
 - `npm run shots`: refreshes `screenshots/`.
-- Not measured: frame rate on a real phone. The test machine has no graphics card. The page lowers its own quality when it drops below 31 fps.
+- Not measured: frame rate on a real phone. The test machine has no graphics card. The page starts at a medium picture, makes it coarser within a second or two when it falls below 40 fps, and finer again when there is room.

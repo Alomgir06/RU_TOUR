@@ -95,11 +95,12 @@ export function plan(data) {
 /** Grid-accelerated circle-vs-world collision. */
 export class Collider {
   constructor(segs, circles, cell = 10) {
-    this.c = cell; this.g = new Map(); const add = (x, z, o) => { const k = x + ',' + z; if (!this.g.has(k)) this.g.set(k, []); this.g.get(k).push(o); };
+    this.c = cell; this.g = new Map(); const add = (x, z, o) => { const k = x*8192 + z; if (!this.g.has(k)) this.g.set(k, []); this.g.get(k).push(o); };
     for (const s of segs) { const n = Math.ceil(Math.hypot(s[2]-s[0], s[3]-s[1]) / (cell/3)) + 1, seen = new Set(); for (let i = 0; i <= n; i++) { const x = Math.floor((s[0] + (s[2]-s[0])*i/n)/cell), z = Math.floor((s[1] + (s[3]-s[1])*i/n)/cell), k = x + ',' + z; if (!seen.has(k)) { seen.add(k); add(x, z, s); } } }
     for (const q of circles) add(Math.floor(q[0]/cell), Math.floor(q[1]/cell), q);
   }
-  near(x, z) { const o = new Set(), a = Math.floor(x/this.c), b = Math.floor(z/this.c); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const q of this.g.get((a+i) + ',' + (b+j)) || []) o.add(q); return o; }
+  /** What stands in the nine cells around a point; the answer is kept per cell, as nothing moves. */
+  near(x, z) { const a = Math.floor(x/this.c), b = Math.floor(z/this.c), k = a*8192 + b; this.m ||= new Map(); let l = this.m.get(k); if (!l) { const o = new Set(); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const q of this.g.get((a+i)*8192 + b+j) || []) o.add(q); this.m.set(k, l = [...o]); } return l; }
   move(x, z, dx, dz, r = .35) {
     const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / (r*.6))), Y = this.y || 0; 
     for (let i = 0; i < n; i++) { x += dx/n; z += dz/n; const list = this.near(x, z);

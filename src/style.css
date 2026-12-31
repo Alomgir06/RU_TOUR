@@ -91,3 +91,6 @@ summary { cursor: pointer; font-weight: 600; font-size: 18px; min-height: 46px; 
 #tourShow { display: none; } .bare #tour, .bare #map, .bare #menu, .bare #panel, .bare #labels, .bare #places { display: none !important; } .bare #tourShow { display: block; position: fixed; left: 14px; bottom: calc(12px + var(--s)); background: rgba(15,42,32,.55); min-height: 44px; padding: 6px 14px; font-size: 16px; }
 
 .card .fine.maker { font-weight: 600; opacity: 1; margin-bottom: 4px; }
+.maker a { color: var(--bloom); text-underline-offset: 3px; padding: 6px 0; }
+#side { background: var(--bark); color: var(--ink); min-height: 48px; padding: 8px 14px; border-radius: 14px; font-size: 16px; font-weight: 600; } #side[hidden] { display: none; }
+@media (max-width: 820px), (max-height: 520px) { #side { min-height: 44px; font-size: 15px; line-height: 1.25; } }

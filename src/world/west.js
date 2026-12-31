@@ -66,6 +66,8 @@ export function west(scene, P) {
   const gate = (id, x, z, ox, oz, kind, L, R, dv) => { k = face(scene, x, z, ox, oz); clear(P, x + ox*7, z + oz*7, 7.5); clear(P, x, z, 5); { const keep = P.lamps.filter(l => Math.hypot(l.x - x - ox*5, l.z - z - oz*5) > 10); P.lamps.length = 0; P.lamps.push(...keep); } wall(P, k, -L, -5.6, kind); wall(P, k, 5.6, R, kind); drive(k, 2.4, dv[0], dv[1]); GATE[id](k, P, r); for (const s of [-1, 1]) square(P, k, s*2.8-.5, s*2.8+.5, -.4, .4); flowers(k, 3.4, 9, -2.6, -.8, 26, r, [C.orange, C.yellow, C.pink]); flowers(k, -9, -3.4, -2.6, -.8, 26, r, [C.orange, C.yellow, C.pink]); at[id] = [x, z, ox, oz]; return k; };
   // positions: x east, z south; the last pair is the drive before (-) and behind the gate
   gate('monnujan', -126, -222.4, 1, 0, 'brick', 6, 62, [-1, 1]); for (const s of [-1, 1]) for (let v = 1.2; v < 38; v += .55) { const p = k.at(s*3, 0, v); if (P.free(p[0], p[2], .2)) k.g.ball(p[0], .5, p[2], .42, .55 + r()*.12, .42, r() < .5 ? C.leaf : C.leaf2, 6, 5); } k.done(.3);
+  // name board where the lane to Monnujan Hall leaves the road, readable from both directions
+  for (const [z, oz, t] of [[-217.6, 1, '← মন্নুজান হল'], [-217.74, -1, 'মন্নুজান হল →']]) { k = face(scene, -89.4, z, 0, oz); if (oz > 0) { clear(P, -89.4, z, 3); for (const u of [-1.25, 1.25]) k.box(u, 0, 2.75, -.07, .05, .05, C.steel); P.circles.push([-90.65, z, .15], [-88.15, z, .15]); } k.text(t, 0, 2.25, .02, 2.9, .85, '#1c5b93', '#ffffff'); k.done(.2); }
   gate('july', -90, -438, 1, 0, 'rail', 48, 34, [-22, 6]); k.done(.2); gate('khaleda', -70, -372, -1, 0, 'grey', 36, 27, [-10, 9]); k.done(.5);
   gate('tapashi', -68, -506, -1, 0, 'moss', 22, 36, [-9, 9]); k.done(.7); gate('rahamat', 25, -586, 0, 1, 'cream', 30, 40, [-13, 4]); k.done(.3); gate('aparajita', 102, -345, 0, 1, 'cream', 32, 28, [-14, 4]); k.done(.3);
   rokeya(scene, P); at.rokeya = [-146, -560, 1, 0];
@@ -92,3 +94,6 @@ export function west(scene, P) {
   (P.strolls ||= []).push([[[-85.6, -300], [-86, -420], [-85.4, -505]], 15], [[[-79.6, -240], [-80, -345], [-78.6, -500]], 15], [[[-82, -505], [-81.5, -575]], 5], [[[-136, -550], [-136.6, -577], [-100, -580]], 5], [[[-118, -222], [-88, -222.6]], 5], [[[-104, -438], [-84, -438]], 4], [[[-62, -372], [-81, -371]], 4], [[[-62, -506], [-79, -507]], 4], [[[24, -596], [25, -582]], 3], [[[-150, -553], [-142, -550.5], [-137, -553]], 4]);
   P.west = at;
 }
+
+/** Opens the view from the road to Monnujan Hall: trees between the two would hide it completely. */
+export function openHall(P) { for (const t of P.trees.filter(t => { const u = (-88 - t.x)/52; return u > 0 && u < 1.02 && t.z < -211 - u*8 && t.z > -238 - u*30; })) clear(P, t.x, t.z, .2); }
