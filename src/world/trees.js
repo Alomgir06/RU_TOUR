@@ -110,6 +110,28 @@ function rain(seed) {
   for (const [k, q] of [[1, 0], [6, 3.4], [10, 6.6], [13, 9]]) for (let i = 0; i < k; i++) { const a = i/k*6.283 + q, d = q*(.9 + r()*.2); if (r() < .14) continue; pads.push([V(C.x + Math.cos(a)*d, H*(1 - .3*(d/9.4)**2) - .6 + (r()-.5)*1.2, C.z + Math.sin(a)*d), 2 + r()*.9]); }
   return { bark, leaf: [[13, 1.7], [5, 3], [2, 5.2]].map(([k, sz]) => padCards(pads, k, sz, r)) };
 }
+/** Tall slim tree quite covered by creepers: shaggy hanging masses from top to bottom (the row behind Shabash Bangladesh). */
+function vine(seed) {
+  const r = rng(seed), H = 14.5 + r()*3, bark = [new Geo(), new Geo(), new Geo()], tips = [], w = [.4, .33, .26], bx = (r()-.5)*1.1, bz = (r()-.5)*.9, at = t => V(bx*Math.sin(t*2.6), -.2 + H*t, bz*Math.sin(t*2.1)), ts = [0, .15, .35, .55, .78, .97];
+  bark[0].tube(ts.map(at), [.32, .25, .21, .17, .11, .04], 8, w); bark[1].tube(ts.map(at), [.32, .25, .21, .17, .11, .04], 5, w); bark[2].tube([at(0), at(.5), at(.95)], [.3, .18, .05], 4, w);
+  const n = 11; for (let i = 0; i < n; i++) { const t = .2 + .78*i/(n-1), c = at(t), a = i*2.4 + r()*1.2, out = (1.5 - t*.95)*(.55 + r()*.6), R = (1.28 - t*.72)*(.78 + r()*.42), o = V(c.x + Math.cos(a)*out, c.y, c.z + Math.sin(a)*out); if (i%2 && out > .5) bark[0].tube([at(t-.04), o], [.07, .03], 4, w); // one shaggy clump: domed on top, trailing below
+    const m = 12; for (let j = 0; j < m; j++) { const y = .7 - 2.5*(j+.5)/m, q = R*(y > 0 ? Math.sqrt(1-y*y) : 1 + y*.36)*(.72 + r()*.4), b = j*2.39996 + i; tips.push(V(o.x + Math.cos(b)*q, o.y + y*1.15*(y > 0 ? R : 1), o.z + Math.sin(b)*q)); } const k = at(t - .03); tips.push(V(k.x, k.y, k.z)); }
+  for (let i = 0; i < 9; i++) { const c = at(.04 + i*.022), b = i*2.4; tips.push(V(c.x + Math.cos(b)*.45, c.y + .3, c.z + Math.sin(b)*.45)); } const c = V(0, H*.4, 0), core = [.05, .1, .025]; bark[2].tube([at(.18), at(.5), at(.92)], [.34, .26, .1], 5, core); 
+  return { bark, leaf: [cards(tips, 5, 1.15, r, c, .12), cards(tips.filter((_, i) => i%2 === 0), 3, 1.9, r, c, .12), cards(tips.filter((_, i) => i%4 === 0), 2, 3, r, c, .12)] };
+}
+/** Weeping tree: short crooked bole, long thin hanging strands. */
+function weep(seed) {
+  const r = rng(seed), H = 7.6 + r(), bark = [new Geo(), new Geo(), new Geo()], leaf = [new Geo(), new Geo(), new Geo()], w = [.4, .33, .27], tr = [V(0,-.2,0), V(.15,1.3,.05), V(-.1,2.5,0), V(.1,4,.1)]; [8, 5, 4].forEach((s, l) => bark[l].tube(tr, [.3,.22,.2,.12], s, w)); const src = [];
+  for (let i = 0; i < 9; i++) { const a = i*2.4 + r()*.5, L = limb(tr[2 + i%2], V(Math.cos(a), 1.7 - (i%3)*.35, Math.sin(a)), 4.1 + r()*1.1, -1.5, r, 6); bark[0].tube(L.pts, taper(.1, .015, 7), 5, w); if (i%2) bark[1].tube([L.pts[0], L.pts[3], L.pts[6]], [.1,.06,.02], 3, w); src.push(...L.pts.slice(2)); }
+  [[9, .34], [4, .62], [2, 1.15]].forEach(([per, wd], l) => { for (const p of src) for (let i = 0; i < per; i++) { const a = r()*6.283, d = r()*.75, x = p.x + Math.cos(a)*d, z = p.z + Math.sin(a)*d, y1 = p.y + .25 + r()*.3, len = Math.min(y1 - .5, 1.5 + r()*1.9), y = r()*3.14, c = Math.cos(y)*wd/2, s = Math.sin(y)*wd/2, k = .8 + r()*.45, col = [k*1.08, k, k*.7], cell = r()*4|0, cu = (cell%2)/2, cv = (cell>>1)/2, b = leaf[l].n, nx = x/3, nz = z/3; for (const [m, t] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) leaf[l].v(x + c*m + (1-t)*(r()-.5)*.1, y1 - len*(1-t), z + s*m, nx, .6, nz, cu + .12 + (m+1)*.13, cv + .02 + t*.46, col); leaf[l].idx.push(b, b+1, b+2, b, b+2, b+3); } });
+  return { bark, leaf };
+}
+/** Norfolk-pine-like conifer in neat tiers. */
+function pine(seed) {
+  const r = rng(seed), H = 7.4 + r()*1.2, bark = [new Geo(), new Geo(), new Geo()], leaf = [new Geo(), new Geo(), new Geo()], w = [.36, .3, .25]; [7, 5, 4].forEach((s, l) => bark[l].tube([V(0,-.2,0), V(0,H*.5,0), V(0,H,0)], [.15,.09,.015], s, w));
+  [[13, 7], [10, 6], [7, 5]].forEach(([N, M], l) => { for (let i = 0; i < N; i++) { const t = i/(N-1), y = .7 + (H-.9)*Math.pow(t, .92), L = 2.15*(1 - t) + .22; for (let j = 0; j < M; j++) { const a = j/M*6.283 + i*.55, ca = Math.cos(a), sa = Math.sin(a), wd = (L*.26 + .12)*(l + 2)/2, k = .62 + r()*.25, b = leaf[l].n; for (const [q, s] of [[0, -1], [0, 1], [.5, 1], [.5, -1], [1, 1], [1, -1]]) leaf[l].v(ca*L*q - sa*wd*s, y + (q === 1 ? .14*L : q ? -.02 : 0), sa*L*q + ca*wd*s, ca*.35, .85, sa*.35, .02 + q*.46, .25 + s*.22, [k*.8, k, k*.9]); leaf[l].idx.push(b, b+1, b+2, b, b+2, b+3, b+3, b+2, b+4, b+3, b+4, b+5); } } });
+  return { bark, leaf };
+}
 /** Farthest detail: a few lumpy solid shapes, no transparency. Used from the drone and at the end of long views. */
 function blob(kind) {
   const g = new Geo(), r = rng(kind.length*7), up = (x, y, z, rx, ry, rz, k = 1, w = 7, h = 5) => { const s = g.n; g.ball(x, y, z, rx, ry, rz, [1,1,1], w, h); for (let i = s; i < g.n; i++) { const ny = g.nor[i*3+1], j = 1 + (Math.sin(g.pos[i*3]*2.3 + g.pos[i*3+2]*1.7 + kind.length)*.09), t = k*(.52 + .34*(ny*.5+.5))*j; g.pos[i*3] = x + (g.pos[i*3]-x)*j; g.pos[i*3+2] = z + (g.pos[i*3+2]-z)*j; g.col[i*3] = t*.17; g.col[i*3+1] = t*.27; g.col[i*3+2] = t*.075; } };
@@ -118,6 +140,9 @@ function blob(kind) {
   else if (kind === 'rain') { bole(9, .5, [.23,.2,.16]); for (let i = 0; i < 4; i++) { const a = i*1.571; up(Math.cos(a)*5, 11.8, Math.sin(a)*5, 5.2, 2, 5.2, .95 + r()*.2, 6, 3); } up(0, 13.4, 0, 5.6, 2.3, 5.6, 1.15, 6, 3); }
   else if (kind === 'mango') { bole(3, .4, [.2,.17,.13]); up(0, 6.4, 0, 5, 4.4, 5, .95, 8, 6); }
   else if (kind === 'tall') { bole(6, .3, [.25,.21,.16]); up(.2, 9.2, 0, 3.9, 4.9, 3.9, 1, 7, 6); }
+  else if (kind === 'vine') { bole(5, .3, [.2,.17,.13]); up(0, 4.6, 0, 2, 3.4, 2, .9, 7, 5); up(.3, 9, .2, 1.6, 3.6, 1.6, 1, 7, 5); up(-.1, 13, 0, .95, 3, .95, 1.1, 6, 5); }
+  else if (kind === 'weep') { bole(3, .2, [.2,.17,.13]); up(0, 4.2, 0, 3, 3, 3, 1.25, 7, 5); }
+  else if (kind === 'pine') { bole(2, .12, [.2,.17,.13]); up(0, 2.4, 0, 1.8, 1.9, 1.8, .7, 7, 4); up(0, 4.8, 0, 1, 2.6, 1, .8, 6, 4); }
   else { bole(kind === 'royal' ? 12 : 8, .22, [.4,.38,.33]); up(0, kind === 'royal' ? 13 : 8.6, 0, 1.9, 1.3, 1.9, 1.15, 6, 4); }
   return g;
 }
@@ -130,7 +155,7 @@ export class Forest {
     const barkM = campus(new THREE.MeshLambertMaterial({ map: barkT, vertexColors: true }), { bark: 1 });
     const mk = t => campus(new THREE.MeshLambertMaterial({ map: t, vertexColors: true, alphaTest: .42, side: THREE.DoubleSide }), { leaf: 1 }), blobM = campus(new THREE.MeshLambertMaterial({ vertexColors: true }), { blob: 1 });
     const leafM = { shirish: mk(T.leaves()), mango: mk(T.leaves(true)) }; leafM.tall = leafM.mango; leafM.rain = leafM.shirish; this.leafMats = Object.values(leafM);
-    leafM.palm = mk(T.fan()); leafM.royal = leafM.coco = mk(T.frond()); const kinds = { shirish: [101, 202, 303, 404, 505, 606, 707, 808].map(shirish), mango: [11, 22, 33, 44].map(mango), tall: [61, 62, 63, 64].map(tall), rain: [71, 72, 73, 74, 75].map(rain), palm: [5, 6].map(palm), royal: [7].map(royal), coco: [31, 32, 33].map(coco) }; this.sets = [];
+    leafM.palm = mk(T.fan()); leafM.royal = leafM.coco = leafM.pine = mk(T.frond()); leafM.vine = leafM.weep = leafM.mango; const kinds = { shirish: [101, 202, 303, 404, 505, 606, 707, 808].map(shirish), mango: [11, 22, 33, 44].map(mango), tall: [61, 62, 63, 64].map(tall), rain: [71, 72, 73, 74, 75].map(rain), palm: [5, 6].map(palm), royal: [7].map(royal), coco: [31, 32, 33].map(coco), vine: [41, 42, 43, 44].map(vine), weep: [51, 52].map(weep), pine: [56].map(pine) }; this.sets = [];
     const byKey = {}, count = {}; trees.forEach((t, i) => { t.v = i % kinds[t.kind].length; const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(t.lx || 0, t.rot, t.lz || 0, 'XZY')); t.m = new THREE.Matrix4().compose(V(t.x, 0, t.z), q, V(t.s*(t.w || 1), t.s, t.s*(t.w || 1))).elements; t.c = new THREE.Color().setHSL(.2 + (t.h || 0), .22, .87 + (t.l || 0)); count[t.kind] = (count[t.kind] || 0) + 1; });
     const inst = (g, m, cap, cast, recv, col) => { const me = new THREE.InstancedMesh(g, m, cap); me.frustumCulled = false; me.castShadow = cast; me.receiveShadow = recv; me.count = 0; me.instanceMatrix.setUsage(THREE.DynamicDrawUsage); if (col) { me.setColorAt(0, new THREE.Color(1,1,1)); me.instanceColor.setUsage(THREE.DynamicDrawUsage); } scene.add(me); return me; };
     for (const [kind, vs] of Object.entries(kinds)) { if (!count[kind]) continue; const cap = [260, 620, 1500], far = { lod: [], n: 0 }; const bm = inst(blob(kind).build(), blobM, count[kind], false, false, true);
@@ -147,7 +172,7 @@ export class Forest {
     near.sort((a, b) => a.D - b.D);
     for (const c of near) { const allFar = Math.hypot(c.D - CHUNK*.75, hy) > M && c.D > CHUNK*.75;
       for (const t of c.l) { let l = 3; const S = t.set;
-        if (!allFar) { const D = Math.hypot(t.x - p.x, t.z - p.z, hy), sh = t.kind === 'shirish' || t.kind === 'rain', big = t.kind === 'rain' ? .8 : sh ? t.s : t.kind === 'tall' ? .72 : .6; if (D > 34) { SP.center.set(t.x, sh ? 16*t.s : 6, t.z); SP.radius = sh ? 20*t.s : 9; if (!fr.intersectsSphere(SP)) continue; } l = D < d0*big ? 0 : D < d1*big ? 1 : D < M*(sh ? 1 : air ? .85 : .55) ? 2 : 3; }
+        if (!allFar) { const D = Math.hypot(t.x - p.x, t.z - p.z, hy), sh = t.kind === 'shirish' || t.kind === 'rain', big = t.kind === 'rain' ? .8 : sh ? t.s : t.kind === 'tall' || t.kind === 'vine' ? .72 : .6; if (D > 34) { SP.center.set(t.x, sh ? 16*t.s : 6, t.z); SP.radius = sh ? 20*t.s : 9; if (!fr.intersectsSphere(SP)) continue; } l = D < d0*big ? 0 : D < d1*big ? 1 : D < M*(sh ? 1 : air ? .85 : .55) ? 2 : 3; }
         while (l < 3 && S.n[l] >= S.lod[l][0].instanceMatrix.count) l++;
         if (l === 3) { const B = t.bs, i = B.n++; B.blob.instanceMatrix.array.set(t.m, i*16); t.c.toArray(B.blob.instanceColor.array, i*3); continue; }
         const i = S.n[l]++, [a, b] = S.lod[l]; a.instanceMatrix.array.set(t.m, i*16); b.instanceMatrix.array.set(t.m, i*16); t.c.toArray(b.instanceColor.array, i*3); } }

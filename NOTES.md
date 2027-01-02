@@ -33,38 +33,40 @@ Outlines are always OSM. "Photo" means shaped by eye from published pictures; ba
 | Building (OSM id) | Floors | Look |
 |---|---|---|
 | Administration Building 1 (553976136) | 3, photo | Photo: blue-grey walls, yellow bays, stepped tower |
-| Central Library (553976145) | 4, OSM | Photo: white frame, brick with perforated strips. Entrance side is a guess |
+| Central Library (553976145) | 4, OSM | Photo: white frame, brick with perforated strips, name in green on a white band. Entrance side is a guess |
 | Senate Building (204839300) | 1, photo | Photo: cream walls, maroon canopy. Entrance side is a guess |
 | Shahidullah (553976143) | 4, OSM | Photo: red concrete grid, mesh on the ground floor |
 | Momtazuddin (553976144) | 4 from a photo; OSM says 3 | Photo: as above |
 | Zuberi House (553499543, 553499545) | 3, photo | Photo: cream bands, dark red grid strips, royal palms |
-| Central Mosque (204833652) | 1, photo | Photo: arched bays, pale blue dome and minaret. Dome and minaret positions are guesses |
+| Central Mosque (204833652) | 1, photo | Stills of three videos: wide flat arches, sky-blue roof edge, dome on a stepped drum, upright fins on the domed part, free-standing minaret. Which wing carries the dome and where the minaret stands are estimates |
 | Vice-Chancellor's residence (553499557) | Guess | Guess; no photo could be opened |
 | Deans Complex, Siraji building (553976142, 1095670058) | 3 and 4, photo | Photo: grey-cream with perforated panels and canopy; violet-white galleries round two garden courts |
-| Tagore building, Third Science (1095670059, 1095670066) | See OSM | Photo of the Tagore north block; Third Science is a guess |
+| Tagore building, Third Science (1095670059, 1095670066) | See OSM | Photo of the Tagore building; Third Science is a guess, no clear picture was found |
 | First and Second Science (1095670064, 1095670065) | 3 and 4, photo | Photo: red columns, white perforated balustrades, steel cube on the lawn |
 | Fourth Science (r7911373) | 4, OSM | Photo: ochre. The side of the canopy is a guess |
-| Administration Building 2, Agriculture, IBA, Agrani Bank, sub post office | Photo or OSM | Colours and broad form from photos, details simplified |
+| Administration Building 2 (554378059) | 4, photo | Photo: cream frame, arched windows, navy rails; the bank's advertising boards are left out |
+| Agriculture, IBA, Agrani Bank, sub post office | Photo or OSM | Broad form and colours from photos, details simplified |
 | Auditorium (205107715) | Photo | Photo: red fins, boxed windows, arched gable, leaning buttresses |
-| Gymnasium (554378066) | Photo | Photo; direction of the roof ridge is a guess |
-| Medical centre and unit 2 | 1, photo | Photo: yellow, barrel vaults |
+| Gymnasium (554378066) | Photo | Photo: pilasters, rusty pitched roof; direction of the roof ridge and the small front porch are guesses |
+| Medical centre and unit 2 | 1, photo | Photo: yellow, barrel vaults side by side |
+| RU Model School, cafeteria | 1 and 5 floors, photo | Photo |
 | Central Temple (1046815146) | 1, photo | Photo; which footprint it is was worked out from the GPS tags of four photos |
 | Habibur Rahman, Madar Bux, Shah Makhdum, Ameer Ali, Tapashi Rabeya halls, RU School | Satellite, OSM or photo | Colours from photos, windows simplified |
 | 20-storey academic building, Bijoy-71 Hall | Guess | Drawn as unfinished frames; how high they stand today is not known |
 | Shaheed Minar (1096871575) | - | Photo: four blades, diamond frames, steps to the south, mural behind |
-| Martyrs' Memorial Museum (1096871574) | - | Photo |
+| Martyrs' Memorial Museum (1096871574) | - | Photo: pinkish brick, portico and name board; side of the portico is an estimate |
 | Stadium (204840413) | - | Oval from OSM, pavilion from a photo |
 | Swimming pool | - | Gallery from photos; the basin's place and size are guesses |
 | Bidyarghya (1189562048) | - | Photo; portrait bust left out |
 | Shamsuzzoha plaque, memorial wall at Zoha Hall, Intellectuals' memorial | - | Photo; portraits left out; the last two have approximate positions |
-| Golden Jubilee Tower | - | Photo; placed by the main gate as written accounts say, but one photo's GPS tag is about 150 m further north |
+| Golden Jubilee Tower | - | Photo: pipes, gears and blue pool rebuilt piece by piece in simplified form; placed by the main gate as written accounts say, but one photo's GPS tag is about 150 m further north |
 | Book sculpture, museum vehicle | - | Photo; exact positions unknown |
 | Mass-killing site memorial (1117638178) | - | From written descriptions only; the site is the likely one |
 | Water tank | - | Position from height data; usual form |
 | Every other building | OSM where tagged, otherwise a guess from its area | Guess, in muted campus colours |
 | Main gate nameplate | - | Photo; emblem left as a plain ring; exact spot between the two roads is a guess |
 | Kazla Gate | - | Position from OSM; the shape is a guess |
-| Shabash Bangladesh (553682530) | - | Photo, strongly simplified; direction it faces is a guess |
+| Shabash Bangladesh (553682530) | - | Photos and video stills: two figures with rifle and flag, plinth, side walls and steps, shaped by hand and still simpler than the original. Direction it faces, and the side with the royal palms, are guesses |
 | Shamsuzzoha Square (281987736) | - | Ring road from OSM; walls, lawn and tomb from photos, simplified |
 
 ## Auditorium
@@ -157,3 +159,10 @@ Looked at only, none copied into the project: about 170 Wikimedia Commons photos
 - The portrait mosaic beside Sher-e-Bangla Hall is left out, as no real person is modelled.
 - People (`src/world/figure.js`) are invented: heads, hands and clothes are generated, faces and cloth are painted by code. The detailed figures are used within 15 m.
 - Walkers, bicycles and rickshaws step aside for one another and for the visitor; the visitor slides round people and vehicles. If the way stays blocked for about a second the visitor may pass, so nobody gets stuck.
+
+## Campus life (January 2027)
+
+- Everything here is a game with invented people: the evening groups, the proctor's round, dining room, canteen, hall room, bus ride and selfie. Seats, menus, rooms and courtyard are typical, not copies of one hall.
+- The proctor's team only runs, whistles and asks for the ID card. Nobody is hit.
+- The blast (`src/boom.js`) is a cartoon: everybody walks out first, and the building is whole again after about fifteen seconds. Only the buildings in the list at the top of the file can be picked; memorials, places of worship, halls, homes, schools and the medical centre are not in it.
+- Meeting friends (`src/mates.js`, `server/adda/`): a room has a five-letter code and at most eight people. Name, figure and position go to the others in the room and nowhere else; nothing is stored. There are ready-made sentences only, no free chat.

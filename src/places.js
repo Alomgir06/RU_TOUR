@@ -4,7 +4,9 @@ import { segDist, inPoly } from './util.js';
 import { gatePos, binodpur } from './world/landmarks.js';
 import { GROUPS } from './list.js';
 // where the photographs were taken from, or the open side of a monument: [x, z]
-const AT = { 1046815146: [858, -159], 205107715: [413.5, -117], 1096871575: [514, -64], 1046815142: [938, -110], 1189562048: [358, -662], 553976136: [284, 33], 2148093242: [289.5, 176.5], falak: [219, -39], 1085529315: [289, -131], '392,135': [411.5, -160], 204840413: [612, -322], 204839300: [226, -3] };
+/** What to look at, where the middle of the building is not its face. */
+const LK = { 554378059: [399, 14], 204839300: [223, 22], 553976145: [217, -99], 553976156: [-184, -186], 1046815143: [955, -171] };
+const AT = { 204839300: [226, 1], 553976145: [221, -79], 204833652: [481, 13], 554378059: [399, -9], 527498518: [1414, -101], 1046815143: [931, -169], 553976156: [-209, -154], 1096904635: [547.5, -299], 1095670059: [72, -150], 1095670068: [371, -664], 1095670078: [1136, -329], tower: [339, 155], 553682530: [230.5, 101], 1046815146: [858, -159], 205107715: [413.5, -117], 1096871575: [514, -64], 1046815142: [938, -110], 1189562048: [358, -662], 553976136: [284, 33], 2148093242: [289.5, 176.5], falak: [219, -39], 1085529315: [289, -131], '392,135': [411.5, -160], 204840413: [612, -322], 204839300: [226, -3] };
 const WG = { 1089382026: 'monnujan', 1189588517: 'july', 1189593867: 'khaleda', 553987348: 'tapashi', 1095670062: 'rahamat', 1189594509: 'aparajita', r14505247: 'rokeya' }; // seen from outside the gate
 export function places(P) {
   const L = P.line, a = L.at(4), m = L.at(L.length/2), b = L.at(L.length - 3), out = [], ways = [L.p, ...P.roads.filter(q => q.kind !== 'trunk').map(q => q.pts), ...P.paths.map(q => q.pts)];
@@ -32,7 +34,7 @@ export function places(P) {
       const trees = TR(x, z, R + 80); for (const c of kept) { const d = Math.hypot(x-c.px, z-c.pz) || 1, ux = (x-c.px)/d, uz = (z-c.pz)/d, end = Math.min(d - r*.8, 60); let n = 0; for (const t of trees) { const f = (t.x-c.px)*ux + (t.z-c.pz)*uz; if (f < 1 || f > end) continue; const o = Math.abs((t.x-c.px)*uz - (t.z-c.pz)*ux), w = (t.kind === 'shirish' ? 1.2 : 4.6*t.s) + f*.12; if (o < w) n += (1 - o/w)*(f < 16 ? 1.6 : 1); } c.v += n*13 + (hid(c) ? 70 : 0); if (c.v < best.v) best = c; }
       if (best.px === undefined || best.v > 170) { const d = Math.max(r + 14, 14); for (let k = 0; k < 24; k++) { const A = k/24*6.283, px = x + Math.cos(A)*d, pz = z + Math.sin(A)*d; if (P.free(px, pz, 1)) { best = { px, pz }; break; } } } stand = [best.px ?? x + r + 12, best.pz ?? z]; }
     let look = [x, z]; if (p && r > 28) { let q = null; p.forEach((c, i) => { const s = segDist(...stand, ...c, ...p[(i+1)%p.length]); if (!q || s.d < q.d) q = s; }); look = [x*.45 + q.x*.55, z*.45 + q.y*.55]; } if (o?.door) { const c = o.door.at(0, 0), d = Math.hypot(c[0]-stand[0], c[2]-stand[1]); if (d < 45 && (stand[0]-c[0])*o.door.nx + (stand[1]-c[2])*o.door.nz > 5) look = [c[0]*.7 + look[0]*.3, c[2]*.7 + look[1]*.3]; } // big blocks: face the near side
-    if (G) look = [G[0] - G[2]*(id === 'r14505247' ? 12 : 1), G[1] - G[3]]; if (o === P.stadium) look = [556, -320]; if (id === '205107715') look = [430, -137];
+    if (G) look = [G[0] - G[2]*(id === 'r14505247' ? 12 : 1), G[1] - G[3]]; if (o === P.stadium) look = [556, -320]; if (id === '205107715') look = [430, -137]; if (LK[id]) look = LK[id]; if (id === '1096871574' && P.museum) ({ stand, look } = P.museum);
     out.push({ id: String(id), g: gi, bn, en, note, x, z, y, r, stand, look });
   } });
   return out;

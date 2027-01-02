@@ -26,7 +26,7 @@ export const STYLE = {
   // Rajshahi University School: brick red with white bands
   1046802510: { style: W(0x9a5049, 0xd8d0c8, 0x6f4a44), veranda: false, n: 2 },
   // Habibur Rahman Hall: brick-red blocks with a pale ground floor, seen across its pond
-  1095670068: { style: W(0x864640, 0xcbb1a6, 0xc9bfb4), veranda: false, court: true },
+  1095670068: { frontAt: [376, -693], style: W(0x864640, 0xcbb1a6, 0xc9bfb4), veranda: false, court: true },
   // Shah Makhdum Hall: blue-grey bands, white sunshades
   1095670077: { style: W(0xa3b0bc, 0xe4e5e2, 0x8a8a86), veranda: false, court: true },
   // Madar Bux Hall: red brick with rows of slim vertical fins
@@ -49,7 +49,9 @@ export const STYLE = {
   // Siraji building: pale violet-blue and white, solid white parapets round two garden courts
   1095670058: { style: W(0xb4bcd2, 0xe9e9e6, 0x8a8a90), veranda: true, court: true, rail: 'solid', n: 4 },
   // Deans Complex: grey-cream, blank walls with perforated panels, flat entrance canopy
-  553976142: { style: W(0xcdc4b4, 0xd9d2c4, 0x55524e), veranda: false, n: 3, floor: 3.7, panel: 12, canopy: [4.5, 5] },
+  553976142: { frontAt: [50.5, -88.5], style: W(0xcdc4b4, 0xd9d2c4, 0x55524e), veranda: false, n: 3, floor: 3.7, panel: 12, canopy: [4.5, 5] },
+  // Model school: the open south side is the front
+  553976156: { frontAt: [-185, -188], style: W(0xd6d9d8), veranda: false, n: 1 },
   // Gymnasium: grey concrete, hall with a pitched tin roof (added in marks.js) above a one-storey ring
   554378066: { style: W(0xa9a69d, 0xbab7ae, 0x6f6d68), veranda: false, n: 1, floor: 3.8 },
   // Medical centre: yellow with dark blue trim and barrel vaults (marks.js)

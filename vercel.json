@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "VITE_LIVE=https://ru-campus.rutour.workers.dev/live npm run build",
+  "buildCommand": "VITE_LIVE=https://ru-campus.rutour.workers.dev/live VITE_ADDA=https://ru-campus-adda.rutour.workers.dev npm run build",
   "outputDirectory": "dist",
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },

@@ -14,4 +14,5 @@ An unofficial walkable 3D model of the University of Rajshahi campus. It is not 
 - `npm run single` writes `ru-campus-offline.html`, one file that opens with a double-click.
 - Tests: `npm test`, `npm run check`. They need Playwright with Chromium.
 - The site is on Vercel (project `rutour`, settings in `vercel.json`). A push does not publish by itself: deploy `main` to production in Vercel.
+- People: bodies, skin, hair and some clothes come from MakeHuman (CC0 1.0); `node scripts/pack-people.mjs` packs them into `src/people/`.
 - Visitor counter and guest book: `server/README.md`.

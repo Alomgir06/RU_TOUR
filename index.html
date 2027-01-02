@@ -41,27 +41,32 @@
   <nav id="panel">
     <fieldset id="modes"><legend data-t="mode"></legend>
       <button data-mode="first"></button><button data-mode="third"></button><button data-mode="drone"></button><button data-mode="tour"></button></fieldset>
-    <fieldset id="times"><legend data-t="time"></legend>
-      <button data-time="morning"></button><button data-time="afternoon"></button><button data-time="sunset"></button><button data-time="night"></button></fieldset>
-    <fieldset id="more"><legend data-t="more"></legend>
-      <button id="fog" aria-pressed="false" data-t="fog"></button><button id="names" aria-pressed="true" data-t="names"></button><button id="pic"></button><button id="placesBtn" aria-expanded="false" data-t="places"></button><button class="snd" data-snd="music"></button><button class="snd" data-snd="fx"></button><a id="report" target="_blank" rel="noopener" data-t="report"></a><button id="aboutBtn" data-t="about"></button><button class="lang"></button></fieldset>
+    <fieldset id="go2"><legend data-t="more"></legend><button id="placesBtn" aria-expanded="false" data-t="places"></button><button id="lifeBtn" data-t="lifeMenu"></button></fieldset>
   </nav>
   <div id="places" hidden><h2 data-t="places"></h2><input id="find" type="search" autocomplete="off"><div class="list"></div></div>
   <div id="tour" hidden><p id="say" aria-live="polite"></p><div class="row"><button id="pause"></button><button id="stop" data-t="stop"></button><button id="tourHide" data-t="hide"></button><i><b></b></i></div></div>
   <button id="tourShow" data-t="show"></button>
   <button id="door" hidden></button>
   <button id="act" data-t="showCard" hidden></button>
+  <button id="board" data-t="boardBus" hidden></button>
+  <button id="seat" hidden></button>
+  <button id="run" hidden></button>
   <p id="toast" role="status" hidden></p>
   <p id="hint"></p>
   <div id="stick" aria-hidden="true"><i></i></div>
   <div id="arrows"><button class="arr" data-s="ahead"></button><button class="arr" data-s="left"></button><button class="arr" data-s="right"></button></div>
-  <div id="dock"><button class="arr" data-s="back"></button><button id="side" hidden></button><button id="stroll"></button><div id="route" hidden><b id="routeTo"></b><button id="fast" aria-pressed="false" data-t="fast"></button><button id="halt" data-t="halt"></button></div></div>
+  <div id="dock"><button class="arr" data-s="back"></button><button id="selfie" data-t="selfie" hidden></button><button id="boomBtn" hidden></button><button id="side" hidden></button><button id="stroll"></button><div id="route" hidden><b id="routeTo"></b><button id="fast" aria-pressed="false" data-t="fast"></button><button id="halt" data-t="halt"></button></div></div>
   <div id="tea" hidden><p id="teaSay" aria-live="polite"></p><div class="row" id="teaBtns"></div></div>
   <div id="bubble" hidden></div>
+  <div id="mateBar" hidden></div><div id="heads" aria-hidden="true"></div>
   <div id="updown"><button id="up" data-t="up"></button><button id="down" data-t="down"></button></div>
 </div>
-<dialog id="about"><div id="aboutBody"></div><button class="primary" id="closeAbout" data-t="close"></button></dialog>
+<dialog id="about"><div id="sendPic"><p data-t="sendPic"></p><a id="report" class="primary" target="_blank" rel="noopener" data-t="report"></a></div><div id="aboutBody"></div><button class="primary" id="closeAbout" data-t="close"></button></dialog>
 <dialog id="bigmap"><h2 data-t="bigmap"></h2><p data-t="tapmap"></p><canvas id="big"></canvas><button class="primary" id="closeMap" data-t="close"></button></dialog>
+<dialog id="todo"><div class="row"><h2 data-t="lifeTitle"></h2></div><div id="doList"></div><fieldset id="times" class="sec"><legend data-t="time"></legend>
+      <button data-time="morning"></button><button data-time="afternoon"></button><button data-time="sunset"></button><button data-time="night"></button></fieldset><fieldset id="more" class="sec"><legend data-t="settings"></legend><button class="snd" data-snd="music"></button><button class="snd" data-snd="fx"></button><button id="names" aria-pressed="true" data-t="names"></button><button id="fog" aria-pressed="false" data-t="fog"></button><button id="pic"></button><button class="lang"></button><button id="aboutBtn" data-t="about"></button></fieldset><div class="row"><button id="closeTodo" class="primary" data-t="close"></button></div></dialog>
+<dialog id="mates"><div id="mateBody"></div><div class="row"><button id="closeMates" class="ghost" data-t="close"></button></div></dialog>
+<dialog id="photo"><img alt=""><div class="row"><a id="savePhoto" class="primary" download="ru-selfie.jpg" data-t="savePhoto"></a><button id="sharePhoto" class="ghost" data-t="sharePhoto"></button><button id="closePhoto" class="ghost" data-t="again"></button></div></dialog>
 <dialog id="card"><div id="cardBody"></div><div class="row"><button class="primary" id="showIt" data-t="showIt"></button><button class="ghost" id="keepIt" data-t="keepIt"></button></div></dialog>
 <div id="fade"></div>
 <a id="credit" href="https://alomgir-h.netlify.app/" target="_blank" rel="noopener">© Alomgir Hossain</a>
