@@ -61,14 +61,15 @@
   <div id="mateBar" hidden></div><div id="heads" aria-hidden="true"></div>
   <div id="updown"><button id="up" data-t="up"></button><button id="down" data-t="down"></button></div>
 </div>
-<dialog id="about"><div id="sendPic"><p data-t="sendPic"></p><a id="report" class="primary" target="_blank" rel="noopener" data-t="report"></a></div><div id="aboutBody"></div><button class="primary" id="closeAbout" data-t="close"></button></dialog>
+<dialog id="pick" aria-labelledby="pickTitle"><h2 id="pickTitle"></h2><div id="pickList" class="picks"></div><button id="pickClose" class="ghost" data-t="close"></button></dialog>
+  <dialog id="about"><div id="sendPic"><p data-t="sendPic"></p><a id="report" class="primary" target="_blank" rel="noopener" data-t="report"></a></div><div id="aboutBody"></div><button class="primary" id="closeAbout" data-t="close"></button></dialog>
 <dialog id="bigmap"><h2 data-t="bigmap"></h2><p data-t="tapmap"></p><canvas id="big"></canvas><button class="primary" id="closeMap" data-t="close"></button></dialog>
 <dialog id="todo"><div class="row"><h2 data-t="lifeTitle"></h2></div><div id="doList"></div><fieldset id="times" class="sec"><legend data-t="time"></legend>
       <button data-time="morning"></button><button data-time="afternoon"></button><button data-time="sunset"></button><button data-time="night"></button></fieldset><fieldset id="more" class="sec"><legend data-t="settings"></legend><button class="snd" data-snd="music"></button><button class="snd" data-snd="fx"></button><button id="names" aria-pressed="true" data-t="names"></button><button id="fog" aria-pressed="false" data-t="fog"></button><button id="pic"></button><button class="lang"></button><button id="aboutBtn" data-t="about"></button></fieldset><div class="row"><button id="closeTodo" class="primary" data-t="close"></button></div></dialog>
 <dialog id="mates"><div id="mateBody"></div><div class="row"><button id="closeMates" class="ghost" data-t="close"></button></div></dialog>
 <dialog id="photo"><img alt=""><div class="row"><a id="savePhoto" class="primary" download="ru-selfie.jpg" data-t="savePhoto"></a><button id="sharePhoto" class="ghost" data-t="sharePhoto"></button><button id="closePhoto" class="ghost" data-t="again"></button></div></dialog>
 <dialog id="card"><div id="cardBody"></div><div class="row"><button class="primary" id="showIt" data-t="showIt"></button><button class="ghost" id="keepIt" data-t="keepIt"></button></div></dialog>
-<div id="fade"></div>
+<div id="flash"></div><div id="fade"></div>
 <a id="credit" href="https://alomgir-h.netlify.app/" target="_blank" rel="noopener">© Alomgir Hossain</a>
 <noscript>This 3D tour needs JavaScript.</noscript>
 <script type="module" src="./src/main.js"></script>

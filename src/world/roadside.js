@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { Geo, rgb, rng, Line, segDist, segD2, lineDist, inPoly } from '../util.js';
 import { campus } from './light.js';
 import * as T from './textures.js';
-const CH = [[279, -384], [274, -373], [272.8, -360], [272.8, -305]], CW = 1.75, BX = 272.8, RID = '205114682';
+export const CH = [[279, -384], [274, -373], [272.8, -360], [272.8, -305]], CW = 1.75, BX = 272.8, RID = '205114682';
 export async function roadside(scene, P) {
   let t1 = performance.now(); const rest = () => performance.now() - t1 > 90 ? new Promise(q => setTimeout(() => { t1 = performance.now(); q(); })) : null; // lets the page breathe while it builds
   const r = rng(911), road = P.roads.find(q => q.id === RID), std = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, side: THREE.DoubleSide }), g = new Geo();
