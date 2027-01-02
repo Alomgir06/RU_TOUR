@@ -90,7 +90,7 @@ function mango(seed) {
   for (let i = 0; i < 5; i++) { const a = i*1.257 + r()*.6, L = limb(tr[2], V(Math.cos(a)*.95, .85, Math.sin(a)*.95), 3.4 + r(), .1, r, 3); bark[0].tube(L.pts, [.17,.13,.09,.05], 5, w); if (i%2) bark[1].tube([L.pts[0], L.pts[3]], [.17,.05], 3, w); }
   const R = H*.5, cy = h0 + (H-h0)*.5; for (let i = 0; i < 74; i++) { const y = 1 - 1.72*(i+.5)/74, s = Math.sqrt(1-y*y), a = i*2.39996, k = .74 + r()*.26; tips.push(V(Math.cos(a)*s*R*k, cy + y*(H-h0)*.5*k, Math.sin(a)*s*R*k)); }
   for (let i = 0; i < 22; i++) { const y = .9 - 1.5*(i+.5)/22, q = Math.sqrt(1-y*y), a = i*2.39996; tips.push(V(Math.cos(a)*q*R*.42, cy + y*(H-h0)*.24, Math.sin(a)*q*R*.42)); }
-  const c = V(0, cy-1.2, 0), core = [.13, .27, .06]; [[10, 7], [7, 5], [6, 4]].forEach(([a, b2], l) => { if (l === 2) bark[l].ball(0, cy + .3, 0, R*.5, (H-h0)*.24, R*.5, core, a, b2); }); return { bark, leaf: [cards(tips, 5, 2.0, r, c, .45), cards(tips.filter((_, i) => i%2 === 0), 3, 3.2, r, c, .35), cards(tips.filter((_, i) => i%4 === 0), 2, 5.0, r, c, .35)] };
+  const c = V(0, cy-1.2, 0); return { bark, leaf: [cards(tips, 5, 2.0, r, c, .45), cards(tips.filter((_, i) => i%2 === 0), 3, 3.2, r, c, .35), cards(tips.filter((_, i) => i%2 === 0), 2, 3.6, r, c, .15)] };
 }
 
 /** Broad timber/roadside tree of 10-18 m: clear bole, taller than wide. */
@@ -99,7 +99,7 @@ function tall(seed) {
   const tr = [V(0,-.2,0), V(bend*.3,h0*.6,0), V(bend,h0*1.4,bend*.4), V(bend*.7,H*.72,0)]; bark[0].tube(tr, [.36,.25,.2,.07], 8, w); bark[1].tube(tr, [.34,.25,.2,.07], 5, w); bark[2].tube([tr[0], tr[2]], [.34,.18], 4, w);
   for (let i = 0; i < 7; i++) { const a = i*2.4 + r(), y = h0 + (H-h0)*.1*i, L = limb(V(bend*.8, y, 0), V(Math.cos(a), .8, Math.sin(a)), 3.2 - i*.2, .15, r, 3); bark[0].tube(L.pts, [.12,.09,.06,.03], 5, w); if (i%3 === 0) bark[1].tube([L.pts[0], L.pts[3]], [.12,.04], 3, w); }
   const R = H*.31, cy = (h0 + H)/2 + .6; for (let i = 0; i < 80; i++) { const y = 1 - 1.86*(i+.5)/80, s = Math.sqrt(1-y*y), a = i*2.39996, k = .7 + r()*.34; tips.push(V(bend*.6 + Math.cos(a)*s*R*k*(1.05 - y*.2), cy + y*(H-h0)*.5*k, Math.sin(a)*s*R*k*(1.05 - y*.2))); }
-  const c = V(0, cy-1.5, 0); bark[2].ball(0, cy, 0, R*.5, (H-h0)*.27, R*.5, [.13,.27,.06], 6, 4); return { bark, leaf: [cards(tips, 5, 1.9, r, c, .4), cards(tips.filter((_, i) => i%2 === 0), 3, 3.0, r, c, .35), cards(tips.filter((_, i) => i%4 === 0), 2, 4.6, r, c, .3)] };
+  const c = V(0, cy-1.5, 0); return { bark, leaf: [cards(tips, 5, 1.9, r, c, .4), cards(tips.filter((_, i) => i%2 === 0), 3, 3.0, r, c, .35), cards(tips.filter((_, i) => i%2 === 0), 2, 3.4, r, c, .15)] };
 }
 /** Rain tree / old koroi beside the inner roads: short thick bole, heavy limbs thrown outwards, one wide flat umbrella. */
 function rain(seed) {
